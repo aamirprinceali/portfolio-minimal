@@ -23,7 +23,7 @@ function Shot({ image }: { image: CaseStudy['image'] }) {
   )
 }
 
-// Selected work: exactly four projects. Each one is a full-width screenshot,
+// Selected work: three projects. Each one is a full-width screenshot,
 // then the title on the left and problem / built / result on the right.
 export default function Work() {
   return (
@@ -32,7 +32,7 @@ export default function Work() {
         <SectionHead
           id="work"
           title="Selected work"
-          deck="Four systems in daily use. Employer tools are shown with fictional sample data."
+          deck="Three systems in daily use. Employer tools are shown with fictional sample data."
         />
 
         <div className="space-y-20 md:space-y-28">

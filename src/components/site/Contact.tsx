@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowUpRight, Check, Loader2 } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, Check, Loader2, Mail, Phone, UserRound } from 'lucide-react'
 import { links } from '../../data/content'
 import { Reveal } from './primitives'
 
@@ -27,10 +27,10 @@ export default function Contact() {
   }
 
   const direct = [
-    { label: 'Email', value: links.email, href: `mailto:${links.email}` },
-    { label: 'LinkedIn', value: 'in/aamirnali', href: links.linkedin, external: true },
-    { label: 'Phone', value: links.phone, href: links.phoneHref },
-    { label: 'Calendar', value: 'Book a call', href: links.booking, external: true },
+    { label: 'Email', icon: Mail, value: links.email, href: `mailto:${links.email}` },
+    { label: 'LinkedIn', icon: UserRound, value: 'in/aamirnali', href: links.linkedin, external: true },
+    { label: 'Phone', icon: Phone, value: links.phone, href: links.phoneHref },
+    { label: 'Calendar', icon: CalendarDays, value: 'Book a call', href: links.booking, external: true },
   ]
 
   const field =
@@ -48,7 +48,7 @@ export default function Contact() {
               Let&rsquo;s talk.
             </h2>
             <p className="mt-6 max-w-[42ch] font-body text-lg leading-relaxed text-cream-dim">
-              Open to operations, onboarding, and AI-focused operations roles, and to select consulting projects.
+              Open to customer operations, onboarding, and AI operations roles, and to select consulting projects.
               Replies within one business day.
             </p>
           </Reveal>
@@ -64,7 +64,10 @@ export default function Contact() {
                       {...(d.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       className="group flex items-center justify-between gap-4 py-5"
                     >
-                      <span className="w-24 shrink-0 font-sans text-[0.8125rem] text-cream-dim">{d.label}</span>
+                      <span className="flex w-28 shrink-0 items-center gap-2.5 font-sans text-[0.8125rem] text-cream-dim">
+                        <d.icon size={15} aria-hidden className="text-gold" />
+                        {d.label}
+                      </span>
                       <span className="tnum flex-1 break-all font-display text-[clamp(1.375rem,2.4vw,1.75rem)] font-semibold text-cream transition-colors group-hover:text-gold sm:break-normal">
                         {d.value}
                       </span>
@@ -169,7 +172,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold font-sans text-[0.9375rem] font-medium text-ink transition-[background-color,transform] duration-300 hover:bg-[#d8b85c] active:scale-[0.98] disabled:cursor-wait disabled:opacity-70"
+                  className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold font-sans text-[0.9375rem] font-medium text-ink transition-[background-color,transform] duration-300 hover:bg-[#d8b85c] active:scale-[0.97] disabled:cursor-wait disabled:opacity-70"
                 >
                   {status === 'sending' ? (
                     <>
