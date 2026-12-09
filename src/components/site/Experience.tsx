@@ -16,7 +16,7 @@ import { roles, skillGroups, links } from '../../data/content'
 import { Button, Reveal, SectionHead } from './primitives'
 
 // The small icon beside each skill group title (names come from content.ts)
-const groupIcons: Record<string, LucideIcon> = { Compass, Users, Database, Sparkles, Code, Workflow, FileText, Phone }
+export const groupIcons: Record<string, LucideIcon> = { Compass, Users, Database, Sparkles, Code, Workflow, FileText, Phone }
 
 // Experience: a dated timeline of roles from the résumé, with the PDF download
 // and skills in a sidebar. The timeline's line fills in gold as you scroll
@@ -31,7 +31,14 @@ export default function Experience() {
         <SectionHead
           id="experience"
           title="Experience"
-          deck="Client operations across healthcare fintech, health tech, and behavioral health."
+          deck={
+            <>
+              Client operations across healthcare fintech, health tech, and behavioral health.{' '}
+              <a href="/about#roles" className="ink-link whitespace-nowrap font-sans text-[0.9375rem] font-medium text-gold-ink">
+                Read each role in depth
+              </a>
+            </>
+          }
         />
 
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">

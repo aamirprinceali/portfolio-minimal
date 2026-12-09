@@ -1,5 +1,6 @@
 import { bio, ledger, education, certifications } from '../../data/content'
-import { Reveal, SectionHead } from './primitives'
+import { ArrowRight } from 'lucide-react'
+import { Button, Reveal, SectionHead } from './primitives'
 
 // About: a short summary on the left. On the right, four results from the
 // résumé, then education and certifications.
@@ -22,6 +23,11 @@ export default function About() {
                 {para}
               </p>
             ))}
+            {/* The long version: roles in depth, AI work, every skill and system */}
+            <Button href="/about" variant="ink" className="mt-4">
+              More about me
+              <ArrowRight size={17} aria-hidden />
+            </Button>
           </Reveal>
 
           <aside className="space-y-10 md:col-span-5 lg:col-span-4 lg:col-start-9" aria-label="At a glance">

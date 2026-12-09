@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { Menu, X, ArrowDownToLine } from 'lucide-react'
 import { sections, links } from '../../data/content'
 
@@ -9,6 +10,10 @@ export default function Nav() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState<string | null>(null)
+
+  // Section links are #id on the homepage and /#id from the About page
+  const home = useLocation().pathname !== '/about'
+  const to = (id: string) => (home ? `#${id}` : `/#${id}`)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -47,16 +52,16 @@ export default function Nav() {
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-10">
-        <a href="#top" className="font-display text-xl font-semibold tracking-[0.01em] text-gold">
+        <a href={home ? '#top' : '/'} className="font-display text-xl font-semibold tracking-[0.01em] text-gold">
           Aamir Ali
         </a>
 
         {/* Desktop links */}
-        <ul className="hidden items-center gap-7 lg:flex">
+        <ul className="hidden items-center gap-6 lg:flex xl:gap-7">
           {sections.map(({ id, label }) => (
             <li key={id}>
               <a
-                href={`#${id}`}
+                href={to(id)}
                 aria-current={active === id ? 'true' : undefined}
                 className={`ink-link font-sans text-[0.8125rem] font-medium tracking-[0.02em] transition-colors ${
                   active === id ? 'text-gold' : 'text-cream/75 hover:text-cream'
@@ -66,6 +71,17 @@ export default function Nav() {
               </a>
             </li>
           ))}
+          <li>
+            <a
+              href="/about"
+              aria-current={home ? undefined : 'page'}
+              className={`ink-link font-sans text-[0.8125rem] font-medium tracking-[0.02em] transition-colors ${
+                home ? 'text-cream/75 hover:text-cream' : 'text-gold'
+              }`}
+            >
+              More about me
+            </a>
+          </li>
         </ul>
 
         <div className="flex items-center gap-2">
@@ -96,11 +112,16 @@ export default function Nav() {
           <ul>
             {sections.map(({ id, label }) => (
               <li key={id} className="border-b border-cream/10">
-                <a href={`#${id}`} onClick={() => setOpen(false)} className="block py-4 font-display text-2xl font-semibold text-cream">
+                <a href={to(id)} onClick={() => setOpen(false)} className="block py-4 font-display text-2xl font-semibold text-cream">
                   {label}
                 </a>
               </li>
             ))}
+            <li className="border-b border-cream/10">
+              <a href="/about" onClick={() => setOpen(false)} className="block py-4 font-display text-2xl font-semibold text-gold">
+                More about me
+              </a>
+            </li>
           </ul>
           <a
             href={links.resume}

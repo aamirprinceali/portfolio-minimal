@@ -40,7 +40,7 @@ export const hero = {
 
 // ── About ────────────────────────────────────────────────────────────────────
 export const bio = [
-  'Operations professional with 5+ years in client relationships, team leadership, and high-volume service delivery, promoted twice on performance. At Covered Care I own merchant onboarding: two analysts, the KPI reporting and task dashboards, the SOP library, and the AI agent that does the first pass of every operational review.',
+  'Operations professional with years of experience in client relationships, team leadership, and high-volume service delivery, promoted twice on performance. At Covered Care I own merchant onboarding: two analysts, the KPI reporting and task dashboards, the SOP library, and the AI agent that does the first pass of every operational review.',
   'I started in recovery services, in admissions and sober living, where a missed follow-up has real consequences for a family. That standard stayed with me: clear ownership, a written process, and numbers anyone can trace to the source.',
   'Outside work I lift, build side projects, and spend time with my dog Casper.',
 ]
