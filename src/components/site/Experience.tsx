@@ -1,5 +1,5 @@
-import { useRef } from 'react'
-import { motion, useScroll } from 'framer-motion'
+import { useEffect, useRef } from 'react'
+import { animate, motion, useInView, useReducedMotion, useScroll } from 'framer-motion'
 import {
   ArrowDownToLine,
   ArrowRight,
@@ -18,6 +18,29 @@ import { Button, Reveal, SectionHead } from './primitives'
 
 // The small icon beside each skill group title (names come from content.ts)
 export const groupIcons: Record<string, LucideIcon> = { Compass, Users, Database, Sparkles, Code, Workflow, FileText, Phone }
+
+// A result like "92%" or "1 day": the number counts up once when it scrolls
+// into view. The final value is in the page from the start, so it is correct
+// for screen readers, search engines and reduced-motion users.
+function CountUp({ value }: { value: string }) {
+  const el = useRef<HTMLSpanElement>(null)
+  const seen = useInView(el, { once: true, margin: '0px 0px -10% 0px' })
+  const still = useReducedMotion()
+  const [, num, rest] = value.match(/^(\d+)(.*)$/) ?? [null, null, value]
+
+  useEffect(() => {
+    if (!seen || still || !num || !el.current) return
+    const node = el.current
+    const run = animate(0, Number(num), {
+      duration: 1.1,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: v => (node.textContent = Math.round(v) + rest),
+    })
+    return () => run.stop()
+  }, [seen, still, num, rest])
+
+  return <span ref={el}>{value}</span>
+}
 
 // Experience: a dated timeline of roles from the résumé, with the PDF download
 // and core skills in a sidebar. The timeline's line fills in gold as you scroll
@@ -48,7 +71,9 @@ export default function Experience() {
             {ledger.map(({ label, value, note }) => (
               <div key={label} className="flex flex-col bg-paper p-5">
                 <dt className="order-2 mt-2 font-sans text-[0.8125rem] leading-snug text-body">{label}</dt>
-                <dd className="tnum order-1 font-display text-[2.25rem] font-semibold leading-none text-ink">{value}</dd>
+                <dd className="tnum order-1 font-display text-[2.25rem] font-semibold leading-none text-ink">
+                  <CountUp value={value} />
+                </dd>
                 <dd className="order-3 mt-1 font-sans text-[0.75rem] text-gold-ink">{note}</dd>
               </div>
             ))}

@@ -33,9 +33,14 @@ export default function ProjectsTeaser() {
                     <ArrowUpRight size={18} />
                   </span>
                 </div>
-                <p className="mt-5 font-sans text-[0.8125rem] text-muted">
-                  {p.kind}
-                  {p.note && ` · ${p.note}`}
+                <p className="mt-5 flex items-baseline gap-3 font-sans text-[0.8125rem] text-muted">
+                  <span aria-hidden className="tnum font-display text-[1.75rem] font-semibold italic leading-none text-gold-ink">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <span>
+                    {p.kind}
+                    {p.note && ` · ${p.note}`}
+                  </span>
                 </p>
                 <h3 className="mt-1.5 font-display text-[1.75rem] font-semibold leading-[1.05] tracking-[-0.01em] text-ink">
                   <span className="ink-link">{p.title}</span>

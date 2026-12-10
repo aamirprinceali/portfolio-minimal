@@ -146,6 +146,10 @@ html { scrollbar-color: #C9BFA9 var(--color-paper); }
   .card-link:hover .ink-link { background-size: 100% 1px; }
 }
 
+/* Hero glow: a wide, faint gold light that follows the mouse */
+.glow { background: radial-gradient(closest-side, rgba(201, 168, 76, 0.13), transparent); }
+@media (hover: none), (prefers-reduced-motion: reduce) { .glow { display: none; } }
+
 /* Nav dropdown: grows from under its label; hidden ones cannot be clicked or tabbed to */
 .menu-panel {
   opacity: 0;

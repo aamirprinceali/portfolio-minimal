@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useMotionValue, useSpring } from 'framer-motion'
 import { ArrowDownToLine, ArrowRight } from 'lucide-react'
 import { hero, links } from '../../data/content'
 import { Button, easeOut } from './primitives'
@@ -14,9 +14,30 @@ const rise = {
 // This is the one staged moment on the page: the name slides up from behind
 // a line, the text follows in order, and the portrait is uncovered once.
 export default function Hero() {
+  // A soft gold glow trails the mouse over the dark background. The spring
+  // gives it a little weight so it drifts instead of sticking to the cursor.
+  // Mouse only: phones and reduced-motion users get the plain background.
+  const x = useSpring(useMotionValue(-600), { stiffness: 90, damping: 20 })
+  const y = useSpring(useMotionValue(-600), { stiffness: 90, damping: 20 })
+
   return (
-    <section id="top" aria-label="Introduction" className="bg-ink text-cream">
-      <div className="mx-auto grid max-w-[1200px] items-center gap-12 px-4 pb-20 pt-28 sm:px-6 md:grid-cols-12 md:gap-10 md:pb-28 md:pt-36 lg:px-10">
+    <section
+      id="top"
+      aria-label="Introduction"
+      className="relative overflow-hidden bg-ink text-cream"
+      onPointerMove={e => {
+        if (e.pointerType !== 'mouse') return
+        const box = e.currentTarget.getBoundingClientRect()
+        x.set(e.clientX - box.left)
+        y.set(e.clientY - box.top)
+      }}
+    >
+      <motion.div
+        aria-hidden
+        style={{ x, y }}
+        className="glow pointer-events-none absolute left-[-22rem] top-[-22rem] h-[44rem] w-[44rem] rounded-full"
+      />
+      <div className="relative mx-auto grid max-w-[1200px] items-center gap-12 px-4 pb-20 pt-28 sm:px-6 md:grid-cols-12 md:gap-10 md:pb-28 md:pt-36 lg:px-10">
         {/* Left: name, title, statement, roles, actions */}
         <motion.div
           className="md:col-span-7"

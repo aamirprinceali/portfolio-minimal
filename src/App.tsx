@@ -7,13 +7,14 @@ import About from './components/site/About'
 import Fit from './components/site/Fit'
 import ProjectsTeaser from './components/site/ProjectsTeaser'
 import Experience from './components/site/Experience'
+import Practice from './components/site/Practice'
 import Contact from './components/site/Contact'
 import Footer from './components/site/Footer'
 import AboutPage from './pages/AboutPage'
 import ProjectsPage from './pages/ProjectsPage'
 
 // Homepage order: intro, the short pitch, the role picker, experience, the
-// top three projects, then contact. The detail lives on /about and /projects.
+// top three projects, my consulting practice, then contact. The detail lives on /about and /projects.
 function Home() {
   return (
     <>
@@ -22,6 +23,7 @@ function Home() {
       <Fit />
       <Experience />
       <ProjectsTeaser />
+      <Practice />
       <Contact />
     </>
   )
