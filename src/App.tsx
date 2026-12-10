@@ -4,34 +4,31 @@ import { Route, Routes } from 'react-router-dom'
 import Nav from './components/site/Nav'
 import Hero from './components/site/Hero'
 import About from './components/site/About'
-import Work from './components/site/Work'
-import Projects from './components/site/Projects'
-import Agents from './components/site/Agents'
+import Fit from './components/site/Fit'
+import ProjectsTeaser from './components/site/ProjectsTeaser'
 import Experience from './components/site/Experience'
-import Practice from './components/site/Practice'
 import Contact from './components/site/Contact'
 import Footer from './components/site/Footer'
 import AboutPage from './pages/AboutPage'
+import ProjectsPage from './pages/ProjectsPage'
 
-// Homepage order: intro, about, experience, the featured builds, the
-// compact project and agent lists, the consulting practice, then contact.
+// Homepage order: intro, the short pitch, the role picker, experience, the
+// top three projects, then contact. The detail lives on /about and /projects.
 function Home() {
   return (
     <>
       <Hero />
       <About />
+      <Fit />
       <Experience />
-      <Work />
-      <Projects />
-      <Agents />
-      <Practice />
+      <ProjectsTeaser />
       <Contact />
     </>
   )
 }
 
-// Two pages share the same nav and footer: the homepage (/) and the long
-// "More about me" page (/about).
+// Three pages share the same nav and footer: the homepage (/), the long
+// About page (/about) and every project (/projects).
 // Native browser scrolling only; no smooth-scroll library or progress bar.
 export default function App() {
   // A link like /#experience arrives before the page has drawn that section,
@@ -50,6 +47,7 @@ export default function App() {
       <main id="main">
         <Routes>
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/projects" element={<ProjectsPage />} />
           <Route path="*" element={<Home />} />
         </Routes>
       </main>

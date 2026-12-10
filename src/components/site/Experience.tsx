@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useScroll } from 'framer-motion'
 import {
   ArrowDownToLine,
+  ArrowRight,
   Code,
   Compass,
   Database,
@@ -12,14 +13,14 @@ import {
   Workflow,
   type LucideIcon,
 } from 'lucide-react'
-import { roles, skillGroups, links } from '../../data/content'
+import { ledger, roles, skillGroups, links } from '../../data/content'
 import { Button, Reveal, SectionHead } from './primitives'
 
 // The small icon beside each skill group title (names come from content.ts)
 export const groupIcons: Record<string, LucideIcon> = { Compass, Users, Database, Sparkles, Code, Workflow, FileText, Phone }
 
 // Experience: a dated timeline of roles from the résumé, with the PDF download
-// and skills in a sidebar. The timeline's line fills in gold as you scroll
+// and core skills in a sidebar. The timeline's line fills in gold as you scroll
 // down it, so you can see how far through the career you have read.
 export default function Experience() {
   const timeline = useRef<HTMLOListElement>(null)
@@ -40,6 +41,19 @@ export default function Experience() {
             </>
           }
         />
+
+        {/* Four results from the résumé, in one ruled strip */}
+        <Reveal className="mb-14 md:mb-20">
+          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[12px] border border-rule bg-rule md:grid-cols-4">
+            {ledger.map(({ label, value, note }) => (
+              <div key={label} className="flex flex-col bg-paper p-5">
+                <dt className="order-2 mt-2 font-sans text-[0.8125rem] leading-snug text-body">{label}</dt>
+                <dd className="tnum order-1 font-display text-[2.25rem] font-semibold leading-none text-ink">{value}</dd>
+                <dd className="order-3 mt-1 font-sans text-[0.75rem] text-gold-ink">{note}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
 
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
           {/* Timeline */}
@@ -92,24 +106,27 @@ export default function Experience() {
               </Button>
             </Reveal>
 
-            {skillGroups.map(g => {
-              const Icon = groupIcons[g.icon]
-              return (
-              <Reveal key={g.label}>
-                <h3 className="flex items-center gap-2.5 border-b border-ink pb-2 font-display text-xl font-semibold italic text-ink">
-                  <Icon size={16} aria-hidden className="shrink-0 text-gold-ink" />
-                  {g.label}
-                </h3>
-                <ul className="mt-3 flex flex-wrap gap-x-1.5 gap-y-1.5">
-                  {g.items.map(s => (
-                    <li key={s} className="rounded-full bg-surface px-3 py-1 font-sans text-[0.8125rem] text-body">
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-              )
-            })}
+            {/* Core skills only; the tools and the story behind each skill are on the About page */}
+            <Reveal>
+              <h3 className="flex items-center gap-2.5 border-b border-ink pb-2 font-display text-xl font-semibold italic text-ink">
+                <Compass size={16} aria-hidden className="shrink-0 text-gold-ink" />
+                Core skills
+              </h3>
+              <ul className="mt-3 flex flex-wrap gap-x-1.5 gap-y-1.5">
+                {skillGroups[0].items.map(s => (
+                  <li key={s} className="rounded-full bg-surface px-3 py-1 font-sans text-[0.8125rem] text-body">
+                    {s}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="/about#skills"
+                className="arrow-link mt-5 inline-flex min-h-11 items-center gap-2 font-sans text-[0.9375rem] font-medium text-gold-ink"
+              >
+                <span className="ink-link">Every skill and system, explained</span>
+                <ArrowRight size={16} aria-hidden />
+              </a>
+            </Reveal>
           </aside>
         </div>
       </div>

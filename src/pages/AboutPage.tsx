@@ -183,7 +183,7 @@ export default function AboutPage() {
                 </p>
               ))}
               <a
-                href="/#agents"
+                href="/projects#agents"
                 className="mt-2 inline-flex min-h-11 items-center gap-2 font-sans text-[0.9375rem] font-medium text-gold"
               >
                 <span className="ink-link">See the agents and automations</span>

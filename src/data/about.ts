@@ -105,7 +105,7 @@ export const aiWork = {
     'I use AI to get real operational work done faster, with a person checking the result. I have built tools with it at my job and on my own time.',
     'At Covered Care I built the agent that does the first pass of a merchant’s operational review. It checks reviews, website functionality, phone numbers and addresses for fraud indicators, then drafts the write-up. Every finding carries its evidence and source link, anything it cannot verify is flagged, and the analyst makes the final call. Review time went from 30-40 minutes to 10.',
     'At HelloHero I used AI tools to help design CRM outreach workflows, and reviewed the outputs before they were used.',
-    'Outside work I have built an AI phone receptionist for small businesses, a website grader, a blog content agent, and a hub that tracks my projects and the AI agents working on them. They are on the homepage with screenshots.',
+    'Outside work I have built an AI phone receptionist for small businesses, a website grader, a blog content agent, and a hub that tracks my projects and the AI agents working on them. They are on the projects page with screenshots.',
   ],
   // How the tools above are built to behave, as three short rules
   rules: [
@@ -247,5 +247,5 @@ export const working = [
 // ── Closing ──────────────────────────────────────────────────────────────────
 export const closing = {
   title: 'Where I fit',
-  body: 'I do my best work in customer operations, onboarding and customer experience roles where the team needs someone to run the daily work and improve the system at the same time. I am based in Plano, Texas and open to remote.',
+  body: 'I fit best where a company needs someone to get customers up and running and keep them looked after. That can be onboarding, implementation, customer operations, or leading the team that does that work. I am comfortable in front of clients and just as comfortable behind the scenes fixing the process, and I like a hard problem. I have managed people and I am ready to do it again. I am based in Plano, Texas and open to remote.',
 }

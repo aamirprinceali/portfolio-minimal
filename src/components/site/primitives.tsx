@@ -79,7 +79,7 @@ type BtnProps = {
 
 export function Button({ href, children, variant = 'gold', external, download, className = '' }: BtnProps) {
   const base =
-    'inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-sans text-[0.9375rem] font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform] duration-200 ease-[var(--ease-out-expo)] active:scale-[0.97]'
+    'btn inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-sans text-[0.9375rem] font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform] duration-200 ease-[var(--ease-out-expo)] active:scale-[0.97]'
   const styles = {
     gold: 'bg-gold text-ink hover:bg-[#d8b85c]',
     'outline-dark': 'border border-cream/30 text-cream hover:border-gold hover:text-gold',

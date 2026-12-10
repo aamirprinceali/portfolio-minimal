@@ -20,13 +20,13 @@ export const links = {
     'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2_cAqBz1X8swu4P4EDKS5rFfR-RtTByScJiaGaE6utGysncTxUpZbB_pfW-azdpyjW1sSCg17D',
 }
 
-// Page sections, in reading order. Used by the nav and the footer.
+// Homepage sections, in reading order. Used by the nav (to highlight where
+// you are) and the footer.
 export const sections = [
   { id: 'about', label: 'About' },
+  { id: 'fit', label: 'Role fit' },
   { id: 'experience', label: 'Experience' },
-  { id: 'work', label: 'Work' },
   { id: 'projects', label: 'Projects' },
-  { id: 'agents', label: 'Agents' },
   { id: 'contact', label: 'Contact' },
 ]
 
@@ -38,11 +38,126 @@ export const hero = {
   location: 'Plano, TX · Open to remote',
 }
 
-// ── About ────────────────────────────────────────────────────────────────────
-export const bio = [
-  'Operations professional with years of experience in client relationships, team leadership, and high-volume service delivery, promoted twice on performance. At Covered Care I own merchant onboarding: two analysts, the KPI reporting and task dashboards, the SOP library, and the AI agent that does the first pass of every operational review.',
-  'I started in recovery services, in admissions and sober living, where a missed follow-up has real consequences for a family. That standard stayed with me: clear ownership, a written process, and numbers anyone can trace to the source.',
-  'Outside work I lift, build side projects, and spend time with my dog Casper.',
+// ── The short version (homepage pitch) ───────────────────────────────────────
+// An elevator pitch: no statistics here on purpose. The numbers live in the
+// Experience section and the résumé.
+export const pitch = {
+  title: 'The short version',
+  // First paragraph is set large, like the opening of a magazine feature
+  opener:
+    'My first job in this field was answering the phone at a recovery center. The people calling were families having one of the hardest days of their lives, and a missed follow-up had real consequences for them.',
+  paragraphs: [
+    'I have carried that into every job since. Behind every application, ticket and follow-up there is a person waiting on an answer, and I work like it.',
+    'Since then I have been promoted, built a team and led it, and taken over onboarding at a healthcare fintech company, where I lead the analysts and own the process from the first application to a live customer.',
+    'I am comfortable on both sides of the work. Put me in front of a client and I will earn their trust. Put me behind the scenes and I will find what is slowing the team down, fix it, write it down, and build the dashboard or AI tool that keeps it fixed.',
+    'Onboarding, implementation, customer operations, leading a team. If the job is getting people from interested to up and running without dropping anyone on the way, that is my kind of work.',
+  ],
+}
+
+// Quick facts beside the pitch (no numbers)
+export const glance = [
+  { k: 'Now', v: 'Onboarding & Operations Analyst at Covered Care. Founder of Brick by Brick Ops.' },
+  { k: 'Good fit for', v: 'Onboarding, implementation, customer operations and team lead or manager roles.' },
+  { k: 'Works', v: 'Client-facing and behind the scenes.' },
+  { k: 'Based', v: 'Plano, Texas. Open to remote.' },
+]
+
+// ── What are you hiring for? (homepage role picker) ──────────────────────────
+// Each role shows the part of the résumé that matches it. Every proof line is
+// a résumé bullet in shorter words: nothing new is claimed.
+export interface Fit {
+  role: string
+  lead: string
+  proof: string[]
+  more: { href: string; label: string }
+}
+
+export const fits: Fit[] = [
+  {
+    role: 'Onboarding',
+    lead: 'This is my job today. I own merchant onboarding from the first application review through activation.',
+    proof: [
+      'Cut onboarding turnaround from 8 days to 1.',
+      'A 92% conversion rate across 60+ merchants and 100+ locations a month.',
+      'Automated document follow-ups took stalled applications reaching activation from 16% to 62%.',
+    ],
+    more: { href: '/about#roles', label: 'Read the Covered Care story' },
+  },
+  {
+    role: 'Implementation',
+    lead: 'Different title, same work: getting a new customer set up, compliant and live, with every team that touches the handoff.',
+    proof: [
+      'Collect contracts, ACH forms and applications with aggregator partners, through to activation.',
+      'Work with Finance, Compliance, Sales, Product and Development to improve the process and the internal CRM.',
+      'Built CRM-integrated email, SMS and call workflows at HelloHero.',
+      'Wrote the SOPs and training resources the team runs on.',
+    ],
+    more: { href: '/about#systems', label: 'See the systems I use' },
+  },
+  {
+    role: 'Customer operations',
+    lead: 'I started on the phones and I still think like the person on the other end of the call.',
+    proof: [
+      'A 99% quality audit score at Hazel Health.',
+      'Ranked among top performers in call volume and conversion.',
+      'Guided clients and families through sensitive admissions decisions at Lighthouse Recovery.',
+      'Set service levels and escalation protocols at HelloHero.',
+    ],
+    more: { href: '/about#skills', label: 'See every skill, explained' },
+  },
+  {
+    role: 'Leading a team',
+    lead: 'I have built a team, led one, and done the job I ask people to do.',
+    proof: [
+      'Lead two onboarding analysts: workload, training and quality reviews.',
+      'Built and led an operations and care coordination team at HelloHero.',
+      'Wrote the SOPs, KPI framework, service levels and escalation paths so expectations are on paper.',
+      'Promoted from Enrollment Coordinator to Advisor on performance.',
+    ],
+    more: { href: '/about#leading', label: 'What I am like to work with' },
+  },
+  {
+    role: 'Process, data and AI',
+    lead: 'When something is slow I map it, fix the steps, and build the report or tool that keeps it fixed.',
+    proof: [
+      'Built an AI agent that cut an operational review from 30-40 minutes to 10.',
+      'Built KPI reporting and task dashboards on Azure and internal data.',
+      'I build with AI coding tools and check what they produce before anyone relies on it.',
+    ],
+    more: { href: '/about#ai', label: 'How I use AI at work' },
+  },
+]
+
+// ── Top three projects (homepage cards) ──────────────────────────────────────
+// Each card opens its full write-up on the projects page.
+export const topProjects = [
+  {
+    title: 'Merchant review agent',
+    kind: 'AI agent · Covered Care',
+    pitch:
+      'An AI agent that does the first pass of every merchant review: customer reviews, complaints, the website, pricing and domain records. Every finding links to its source, and a 30-40 minute task now takes 10.',
+    image: { src: '/images/ops-review-agent.webp', alt: 'Merchant review report for a fictional dental practice with a suggested outcome and summary of checks.' },
+    note: 'Fictional sample merchant',
+    href: '/projects#work-merchant-review-agent',
+  },
+  {
+    title: 'Onboarding command center',
+    kind: 'Reporting system · Covered Care',
+    pitch:
+      'The team’s daily operating view. KPIs, funnels and time to activate in one place, with every figure traceable to the merchants behind it.',
+    image: { src: '/images/onboarding-reporting.webp', alt: 'Onboarding reporting overview with KPI tiles above a status mix chart.' },
+    note: 'Fictional sample data',
+    href: '/projects#work-onboarding-reporting-and-command-center',
+  },
+  {
+    title: 'Ask AI Receptionist',
+    kind: 'Live service · Built and run by me',
+    pitch:
+      'An AI phone receptionist for small businesses. It answers the call, takes the caller’s details and sends them to the owner. I built the voice engine, the site and the business around it.',
+    image: { src: '/images/projects/ask-ai-receptionist.jpg', alt: 'Home page of askaireceptionist.com, the AI phone receptionist service.' },
+    note: '',
+    href: '/projects#build-ask-ai-receptionist',
+  },
 ]
 
 // Four results from the résumé (v9). `note` is the before figure.

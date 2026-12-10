@@ -71,8 +71,8 @@ export default function Hero() {
           </motion.ul>
 
           <motion.div variants={rise} className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button href="#work">
-              View selected work
+            <Button href="#projects">
+              See what I have built
               <ArrowRight size={17} aria-hidden />
             </Button>
             <Button href={links.resume} variant="outline-dark" download>
@@ -82,7 +82,7 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Right: portrait in black and white, with a thin gold frame set just behind it */}
+        {/* Right: portrait in color, with a thin gold frame set just behind it */}
         <figure className="md:col-span-5 md:pl-6">
           <div className="relative mx-auto aspect-[4/5] w-full max-w-[20rem] md:ml-auto md:mr-3">
             <motion.div
@@ -104,7 +104,7 @@ export default function Hero() {
                 width={1000}
                 height={1000}
                 fetchPriority="high"
-                className="h-full w-full object-cover object-[50%_20%] grayscale contrast-[1.05]"
+                className="h-full w-full object-cover object-[50%_20%]"
                 initial={{ scale: 1.08 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 1.4, delay: 0.25, ease: easeOut }}
