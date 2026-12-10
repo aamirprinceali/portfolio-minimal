@@ -1,5 +1,14 @@
 # Session Handoff — Portfolio Minimal
 
+## 2026-12-09 facelift + restructure (branch `facelift-2026-12-08`, pushed, NOT merged, not live)
+- Vercel preview of the branch: https://portfolio-minimal-pdm75qrvl-aamirprincealis-projects.vercel.app (/, /about, /projects all load).
+- Three pages now. `/` = Hero (color portrait, mouse glow) · The short version (elevator pitch, no statistics) · What are you hiring for? (role picker, dark) · Experience (results strip that counts up, timeline, core skills) · Three things I built (cards) · Brick by Brick · Contact. `/about` = the long résumé page (roles in depth, AI, industries, all 17 skills, every system, working with me, where I fit). `/projects` = case studies, six builds, agents, earlier projects, Brick by Brick.
+- Nav: About and Projects are dropdowns, Experience and Contact are plain links. Footer has contact details and three link columns.
+- Copy lives in `src/data/content.ts` and `src/data/about.ts`. Source is Resume v9; nothing invented. Plans: `docs/plans/2026-12-09-*.md`.
+- Aamir's rulings this session: keep the ink/paper/gold look (he rejected a from-scratch "navy" rebuild); color photo only; warm copy; homepage = strongest proof plus teasers into detail pages.
+- Waiting on Aamir: (1) look at the preview on his phone and in Safari, then say go live (merge to main deploys); (2) sign off the lines written in his voice (pitch, "What I took from it", "Working with me", role picker "Implementation"); (3) confirm the top three projects; (4) confirm "link to Brick by Brick" means a link on the Brick by Brick about page to this portfolio, to add once the new version is live.
+- Not done: WebKit test, contact form re-test, schema/llms.txt/og image for /about and /projects, in-between widths beyond 1440/1024/768/390.
+
 ## 2026-10-25 facelift (branch facelift-2026-10-25, PR open, not merged)
 - Rebuilt the page as one editorial scroll: cover hero (portrait, one-line pitch, "In this issue" contents) · About · Selected work (3 screenshot case studies + 3 text case studies + open-source list) · Agents & automations · The record (Résumé V6 timeline + skills) · Brick by Brick · Contact (Web3Forms form kept).
 - Copy in `src/data/content.ts`; old chapter components deleted. Résumé PDF downloadable. New OG image.

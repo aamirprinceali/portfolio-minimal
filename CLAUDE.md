@@ -1,6 +1,6 @@
 # portfolio-minimal — CLAUDE.md
 
-> **CURRENT STATE (2026-10-25 round 3, branch `portfolio-round2`, PR #2):** single-page React + Vite + Tailwind v4 site. Order: Hero, About, Experience, Work (4 featured), Projects (compact list), Agents (compact list), Practice, Contact. Calm motion, no Lenis/progress bar.
+> **CURRENT STATE (2026-12-09, branch `facelift-2026-12-08`, not merged):** three pages on React + Vite + Tailwind v4 + framer-motion: `/` (Hero, pitch, role picker, Experience, top three projects, Brick by Brick, Contact), `/about` (long résumé page), `/projects` (everything built). Ink/paper/gold editorial look stays; color portrait; copy in `src/data/content.ts` and `src/data/about.ts` from Resume v9. See `.ai/project/SESSION_HANDOFF.md` top block.
 > Sections live in `src/components/site/` (Nav, Hero, About, Experience, Work, Projects, Agents, Practice, Contact, Footer);
 > ALL copy lives in `src/data/content.ts` (source of truth: Resume V6 Master + brickbybrickops.com public pages; no em dashes).
 > Résumé PDF: `public/Aamir-Ali-Resume.pdf`. Images: `public/images/`. Share image: `public/og-image.png`.
