@@ -1,6 +1,13 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { topProjects } from '../../data/content'
+import { icons } from './icons'
 import { Button, Reveal, SectionHead } from './primitives'
+
+// The small line icon in front of a card's kind label
+function KindIcon({ icon }: { icon: string }) {
+  const Icon = icons[icon]
+  return <Icon size={14} strokeWidth={1.75} aria-hidden className="shrink-0 translate-y-[2px] text-gold-ink" />
+}
 
 // Top three projects on the homepage. Each card is one big link to the full
 // write-up: on hover it lifts a little, the screenshot zooms inside its frame
@@ -37,9 +44,13 @@ export default function ProjectsTeaser() {
                   <span aria-hidden className="tnum font-display text-[1.75rem] font-semibold italic leading-none text-gold-ink">
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span>
-                    {p.kind}
-                    {p.note && ` · ${p.note}`}
+                  {/* What kind of build it is, with its icon */}
+                  <span className="flex items-baseline gap-1.5">
+                    <KindIcon icon={p.icon} />
+                    <span>
+                      {p.kind}
+                      {p.note && ` · ${p.note}`}
+                    </span>
                   </span>
                 </p>
                 <h3 className="mt-1.5 font-display text-[1.75rem] font-semibold leading-[1.05] tracking-[-0.01em] text-ink">

@@ -2,7 +2,14 @@ import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
 import { fits } from '../../data/content'
+import { icons } from './icons'
 import { Reveal, SectionHead, easeOut } from './primitives'
+
+// The small line icon in front of a role name
+function RoleIcon({ icon }: { icon: string }) {
+  const Icon = icons[icon]
+  return <Icon size={20} strokeWidth={1.5} aria-hidden className="shrink-0" />
+}
 
 // "What are you hiring for?": the dark centerpiece of the homepage. The reader picks a role and sees the part of the
 // résumé that matches it. A gold marker slides to the chosen role and the
@@ -43,7 +50,11 @@ export default function Fit() {
                     i === picked ? 'text-gold' : 'text-cream/55 hover:text-cream'
                   }`}
                 >
-                  {f.role}
+                  {/* Role icon and name; the icon takes the row's colour */}
+                  <span className="flex items-center gap-3.5">
+                    <RoleIcon icon={f.icon} />
+                    {f.role}
+                  </span>
                   <ArrowRight
                     size={18}
                     aria-hidden
@@ -57,7 +68,7 @@ export default function Fit() {
           </ul>
 
           {/* The evidence for the chosen role. The minimum height stops the page jumping between roles. */}
-          <div className="md:col-span-7 md:min-h-[25rem] md:pl-6" aria-live="polite">
+          <div className="md:col-span-7 md:min-h-[29rem] md:pl-6" aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
                 key={fit.role}

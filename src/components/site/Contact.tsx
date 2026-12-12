@@ -48,7 +48,7 @@ export default function Contact() {
               Let&rsquo;s talk.
             </h2>
             <p className="mt-6 max-w-[42ch] font-body text-lg leading-relaxed text-cream-dim">
-              Open to customer operations, onboarding, and AI operations roles, and to select consulting projects.
+              Open to operations, onboarding, implementation and AI automation roles, and to select consulting projects.
               Replies within one business day.
             </p>
           </Reveal>

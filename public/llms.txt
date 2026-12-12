@@ -1,0 +1,61 @@
+# Aamir Ali
+
+> Aamir Ali is an operations professional in Plano, Texas, open to remote work. He runs client and merchant onboarding and customer operations, leads a team of two onboarding analysts at Covered Care, and builds the AI agents, workflow automations and reporting dashboards that the team runs on. He is looking for onboarding, implementation, customer operations, AI automation and team lead roles.
+
+## Pages
+
+- [Portfolio home](https://portfolio-minimal.vercel.app/): Summary of Aamir Ali's work, results, role fit, projects, AI agents, experience and contact details.
+- [More about Aamir Ali](https://portfolio-minimal.vercel.app/about): How he uses AI at work, plus each role in depth, industries, skills, systems and what he is like to work with.
+- [Projects](https://portfolio-minimal.vercel.app/projects): AI agents, reporting dashboards and live products he built, with screenshots.
+
+## Experience
+
+- Onboarding & Operations Analyst, Covered Care, May 2026 to present: Owns merchant onboarding across direct and aggregator channels, supporting 60+ merchants and 100+ locations monthly with a 92% conversion rate. Cut onboarding turnaround from 8 days to 1 day. Raised the share of stalled applications reaching activation from 16% to 62% with automated follow-ups. Leads two onboarding analysts. Built an AI Ops Agent that cut operational review time from 30-40 minutes to 10 minutes.
+- Enrollment Operations Manager, HelloHero, Sep 2025 to May 2026: Led enrollment operations from referral through service activation for a high-volume program. Built and led an operations and care coordination team with SOPs, KPI frameworks, service-level agreements and escalation protocols. Built CRM-integrated email, SMS and call workflows, using AI tools in the design and reviewing every output before use.
+- Enrollment Advisor, Hazel Health, Mar 2024 to Sep 2025: Promoted from Enrollment Coordinator. Ranked among top performers in call volume and conversion. Earned a 99% quality audit score. Managed CRM records and follow-up schedules.
+- Admissions Coordinator, Lighthouse Recovery, Apr 2023 to Mar 2024: Ran structured needs assessments across high-volume admissions inquiries, guided clients and families through sensitive decisions, and coordinated with clinical, housing and insurance teams.
+
+## AI agents and tools built
+
+- Merchant review agent: Checks reviews, website, phone numbers and addresses for fraud indicators. Review time went from 30-40 minutes down to 10.
+- Operations Q&A agent: Answers team process questions from the SOP library, inside the reporting dashboard.
+- Website grader: Grades any homepage on findability, speed, trust, and local and AI search, quoting the page for every finding. Live at https://brickbybrickops.com/tools
+- Blog content agent: Researches search demand, drafts two options in a trained voice, and publishes the one he approves.
+- AI phone receptionist: Answers calls, takes details, books consults and hands distressed callers to a person. Live at https://askaireceptionist.com
+- Session wrap-up: Commits code, updates handoff notes, and logs progress to Mission Control at the end of every coding session.
+
+## Projects
+
+- [Ask AI Receptionist](https://askaireceptionist.com): A done-for-you AI phone receptionist for small businesses. It answers the call, takes the caller's details and sends them to the owner.
+- Synapse OS: The voice AI engine behind the receptionist. It answers inbound calls, handles common questions, qualifies the caller, books a consult and hands off to a person.
+- [Brick by Brick Ops](https://brickbybrickops.com): His consulting practice. He sets up lead follow-up, scheduling, reporting and AI tools for small businesses.
+- Mission Control: One screen for every project he runs: status, progress, next step, and the AI agents working on each one.
+- [Recovery House Finder](https://recoveryhousefinder.com): A directory of sober living homes and treatment facilities across the US, free for anyone looking for help. He is co-founder and runs the product.
+- Social Supply Co: Party and event rentals for North Dallas: tables, chairs, linens and canopies.
+
+## Skills
+
+- Core: Customer Service & Experience; Client Onboarding & Lifecycle Management; Team Leadership & Performance Management; Operations Process Design & SOPs; CRM & Pipeline Management; Workflow & Systems Optimization; Cross-Functional Collaboration; KPI Reporting & Performance Analysis; Quality Assurance & Compliance; Merchant & Aggregator Onboarding; AI Tools & Workflow Automation; AI-Assisted Tool Development; Data-Driven Decision Making; Problem Solving & Conflict Resolution; Scheduling & Workflow Coordination; Time & Priority Management; Adaptability in Fast-Paced Environments
+- CRM & Support: Salesforce, HubSpot, Zoho, Airtable, Zendesk, Custom CRM
+- Data & Cloud: Microsoft Azure, SQL Server (basic queries), Google Analytics, Supabase
+- AI & Automation: Claude Code, ChatGPT, Gemini, n8n, Twilio, Perplexity, Microsoft Copilot
+- Development & Web: GitHub, Vercel, Cloudflare
+- Operations & Collaboration: Jira, Miro, Notion, ConnectTeam, Slack, Teams, Zoom, Calendly
+- Productivity & Documents: Excel, PowerPoint, Outlook, SharePoint, Google Workspace, Foxit
+- Phone, EHR & Design: Aircall, CloudTalk, Heymarket, InSync, Canva, Gamma
+
+## Credentials
+
+- B.S. Neuroscience, University of Texas at Dallas, 2016
+- Associate of Science, Collin College, 2011
+- Google AI: AI Fundamentals (certificate)
+- Google AI: AI for Brainstorming & Planning (certificate)
+- Google AI: AI for Research & Insights (certificate)
+
+## Contact
+
+- Email: aamirali1211@gmail.com
+- Phone: (972) 214-4380
+- LinkedIn: https://www.linkedin.com/in/aamirnali/
+- GitHub: https://github.com/aamirprinceali
+- Résumé (PDF): https://portfolio-minimal.vercel.app/Aamir-Ali-Resume.pdf

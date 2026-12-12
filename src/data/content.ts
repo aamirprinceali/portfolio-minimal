@@ -32,9 +32,13 @@ export const sections = [
 
 // ── Hero ─────────────────────────────────────────────────────────────────────
 export const hero = {
-  title: 'Customer Operations & Experience Manager',
-  lead: 'I run onboarding and customer operations, then build the dashboards, workflows and AI tools that make them faster.',
-  roles: ['Onboarding & Operations Analyst, Covered Care', 'Founder, Brick by Brick Ops'],
+  title: 'Operations & AI Automation',
+  lead: 'I run onboarding and customer operations, and I build the AI agents, automations and dashboards the team runs on. One of them cut a 30-40 minute review to 10.',
+  // `icon` names the small icon beside each line (drawings live in components/site/icons.ts)
+  roles: [
+    { icon: 'Briefcase', text: 'Onboarding & Operations Analyst, Covered Care' },
+    { icon: 'Blocks', text: 'Founder, Brick by Brick Ops' },
+  ],
   location: 'Plano, TX · Open to remote',
 }
 
@@ -50,23 +54,36 @@ export const pitch = {
     'I have carried that into every job since. Behind every application, ticket and follow-up there is a person waiting on an answer, and I work like it.',
     'Since then I have been promoted, built a team and led it, and taken over onboarding at a healthcare fintech company, where I lead the analysts and own the process from the first application to a live customer.',
     'I am comfortable on both sides of the work. Put me in front of a client and I will earn their trust. Put me behind the scenes and I will find what is slowing the team down, fix it, write it down, and build the dashboard or AI tool that keeps it fixed.',
-    'Onboarding, implementation, customer operations, leading a team. If the job is getting people from interested to up and running without dropping anyone on the way, that is my kind of work.',
+    'That last part is where AI comes in. I build agents and automations for the slow, repeated steps, and I keep a person on the final call.',
+    'Onboarding, implementation, AI automation, customer operations, leading a team. If the job is getting people from interested to up and running without dropping anyone on the way, that is my kind of work.',
   ],
 }
 
 // Quick facts beside the pitch (no numbers)
 export const glance = [
-  { k: 'Now', v: 'Onboarding & Operations Analyst at Covered Care. Founder of Brick by Brick Ops.' },
-  { k: 'Good fit for', v: 'Onboarding, implementation, customer operations and team lead or manager roles.' },
-  { k: 'Works', v: 'Client-facing and behind the scenes.' },
-  { k: 'Based', v: 'Plano, Texas. Open to remote.' },
+  { k: 'Now', icon: 'Briefcase', v: 'Onboarding & Operations Analyst at Covered Care. Founder of Brick by Brick Ops.' },
+  { k: 'Good fit for', icon: 'Target', v: 'Onboarding, implementation, customer operations and AI automation roles, as a team lead or manager too.' },
+  { k: 'Builds with', icon: 'Wrench', v: 'Claude Code, ChatGPT, Gemini, n8n, Twilio and Supabase.' },
+  { k: 'Works', icon: 'ArrowLeftRight', v: 'Client-facing and behind the scenes.' },
+  { k: 'Based', icon: 'MapPin', v: 'Plano, Texas. Open to remote.' },
 ]
+
+// ── How I put AI to work (homepage) ──────────────────────────────────────────
+// The rules, agents, tools and certificates shown here are the same ones on
+// /about and /projects; only the heading and one-line summary are new.
+export const aiHome = {
+  title: 'How I put AI to work',
+  deck: 'I use AI to get real operational work done faster, with a person checking the result.',
+  // One icon per rule in aiWork.rules (about.ts), in the same order
+  ruleIcons: ['ScanSearch', 'Link2', 'UserCheck'],
+}
 
 // ── What are you hiring for? (homepage role picker) ──────────────────────────
 // Each role shows the part of the résumé that matches it. Every proof line is
 // a résumé bullet in shorter words: nothing new is claimed.
 export interface Fit {
   role: string
+  icon: string
   lead: string
   proof: string[]
   more: { href: string; label: string }
@@ -74,7 +91,21 @@ export interface Fit {
 
 export const fits: Fit[] = [
   {
+    role: 'AI automation',
+    icon: 'Sparkles',
+    lead: 'I find the slow, repeated step, build the agent or automation for it, and keep a person on the final call.',
+    proof: [
+      'Built an AI agent that cut an operational review from 30-40 minutes to 10.',
+      'Automated document follow-ups took stalled applications reaching activation from 16% to 62%.',
+      'Built CRM-integrated email, SMS and call workflows at HelloHero, using AI tools in the design and reviewing every output before use.',
+      'Built KPI reporting and task dashboards on Azure and internal data.',
+      'I build with AI coding tools and check what they produce before anyone relies on it.',
+    ],
+    more: { href: '/about#ai', label: 'How I use AI at work' },
+  },
+  {
     role: 'Onboarding',
+    icon: 'ClipboardCheck',
     lead: 'This is my job today. I own merchant onboarding from the first application review through activation.',
     proof: [
       'Cut onboarding turnaround from 8 days to 1.',
@@ -85,6 +116,7 @@ export const fits: Fit[] = [
   },
   {
     role: 'Implementation',
+    icon: 'Rocket',
     lead: 'Different title, same work: getting a new customer set up, compliant and live, with every team that touches the handoff.',
     proof: [
       'Collect contracts, ACH forms and applications with aggregator partners, through to activation.',
@@ -96,6 +128,7 @@ export const fits: Fit[] = [
   },
   {
     role: 'Customer operations',
+    icon: 'Headset',
     lead: 'I started on the phones and I still think like the person on the other end of the call.',
     proof: [
       'A 99% quality audit score at Hazel Health.',
@@ -107,6 +140,7 @@ export const fits: Fit[] = [
   },
   {
     role: 'Leading a team',
+    icon: 'Users',
     lead: 'I have built a team, led one, and done the job I ask people to do.',
     proof: [
       'Lead two onboarding analysts: workload, training and quality reviews.',
@@ -116,16 +150,6 @@ export const fits: Fit[] = [
     ],
     more: { href: '/about#leading', label: 'What I am like to work with' },
   },
-  {
-    role: 'Process, data and AI',
-    lead: 'When something is slow I map it, fix the steps, and build the report or tool that keeps it fixed.',
-    proof: [
-      'Built an AI agent that cut an operational review from 30-40 minutes to 10.',
-      'Built KPI reporting and task dashboards on Azure and internal data.',
-      'I build with AI coding tools and check what they produce before anyone relies on it.',
-    ],
-    more: { href: '/about#ai', label: 'How I use AI at work' },
-  },
 ]
 
 // ── Top three projects (homepage cards) ──────────────────────────────────────
@@ -133,6 +157,7 @@ export const fits: Fit[] = [
 export const topProjects = [
   {
     title: 'Merchant review agent',
+    icon: 'Bot',
     kind: 'AI agent · Covered Care',
     pitch:
       'An AI agent that does the first pass of every merchant review: customer reviews, complaints, the website, pricing and domain records. Every finding links to its source, and a 30-40 minute task now takes 10.',
@@ -142,6 +167,7 @@ export const topProjects = [
   },
   {
     title: 'Onboarding command center',
+    icon: 'ChartColumn',
     kind: 'Reporting system · Covered Care',
     pitch:
       'The team’s daily operating view. KPIs, funnels and time to activate in one place, with every figure traceable to the merchants behind it.',
@@ -151,6 +177,7 @@ export const topProjects = [
   },
   {
     title: 'Ask AI Receptionist',
+    icon: 'PhoneCall',
     kind: 'Live service · Built and run by me',
     pitch:
       'An AI phone receptionist for small businesses. It answers the call, takes the caller’s details and sends them to the owner. I built the voice engine, the site and the business around it.',
@@ -384,6 +411,7 @@ export const moreProjects: ProjectRow[] = [
 // ── Agents & automations (compact list) ──────────────────────────────────────
 export interface Agent {
   name: string
+  icon: string
   does: string
   href?: string
 }
@@ -391,28 +419,34 @@ export interface Agent {
 export const agents: Agent[] = [
   {
     name: 'Merchant review agent',
+    icon: 'ShieldCheck',
     does: 'Checks reviews, website, phone numbers and addresses for fraud indicators. Review time: 30-40 minutes down to 10.',
   },
   {
     name: 'Operations Q&A agent',
+    icon: 'MessagesSquare',
     does: 'Answers team process questions from the SOP library, inside the reporting dashboard.',
   },
   {
     name: 'Website grader',
+    icon: 'Gauge',
     does: 'Grades any homepage on findability, speed, trust, and local and AI search, quoting the page for every finding.',
     href: 'https://brickbybrickops.com/tools',
   },
   {
     name: 'Blog content agent',
+    icon: 'PenLine',
     does: 'Researches search demand, drafts two options in a trained voice, and publishes the one I approve.',
   },
   {
     name: 'AI phone receptionist',
+    icon: 'PhoneCall',
     does: 'Answers calls, takes details, books consults and hands distressed callers to a person.',
     href: 'https://askaireceptionist.com',
   },
   {
     name: 'Session wrap-up',
+    icon: 'GitCommitHorizontal',
     does: 'Commits code, updates handoff notes, and logs progress to Mission Control at the end of every coding session.',
   },
 ]

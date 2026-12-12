@@ -86,6 +86,7 @@ export default function Nav() {
       href: '/about',
       items: [
         { label: 'The short version', href: to('about') },
+        { label: 'How I use AI', href: to('ai') },
         { label: 'The full story', href: '/about' },
         { label: 'Skills, explained', href: '/about#skills' },
         { label: 'Systems I use', href: '/about#systems' },
@@ -122,7 +123,7 @@ export default function Nav() {
       found => found.forEach(e => e.isIntersecting && setActive(e.target.id)),
       { rootMargin: '-45% 0px -50% 0px' }
     )
-    ;['about', 'fit', 'experience', 'projects', 'contact'].forEach(id => {
+    ;['about', 'ai', 'fit', 'experience', 'projects', 'contact'].forEach(id => {
       const el = document.getElementById(id)
       if (el) obs.observe(el)
     })
@@ -173,14 +174,14 @@ export default function Nav() {
           <a
             href={links.resume}
             download=""
-            className="btn hidden min-h-10 items-center gap-2 rounded-full border border-gold/50 px-4 font-sans text-[0.8125rem] font-medium text-gold transition-colors hover:bg-gold hover:text-ink sm:inline-flex"
+            className="btn hidden min-h-10 items-center gap-2 rounded-full border border-gold/50 px-4 font-sans text-[0.8125rem] font-medium text-gold transition-[background-color,color,transform] duration-200 ease-[var(--ease-out-expo)] hover:bg-gold hover:text-ink active:scale-[0.97] sm:inline-flex"
           >
             <ArrowDownToLine size={15} aria-hidden />
             Résumé
           </a>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-cream md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-cream transition-transform duration-150 ease-[var(--ease-out-expo)] active:scale-[0.94] md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}

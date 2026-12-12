@@ -2,6 +2,7 @@ import { useRef, type ReactNode } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowDownToLine, ArrowRight } from 'lucide-react'
 import { glance, links, pitch } from '../../data/content'
+import { icons } from './icons'
 import { Button, Reveal, SectionHead } from './primitives'
 
 // One paragraph of the pitch. It starts soft and comes up to full strength as
@@ -71,12 +72,18 @@ export default function About() {
           <Reveal as="div" className="md:col-span-5 lg:col-span-4 lg:col-start-9">
             <h3 className="border-b border-ink pb-2 font-display text-xl font-semibold italic text-ink">At a glance</h3>
             <dl>
-              {glance.map(({ k, v }) => (
-                <div key={k} className="border-b border-rule py-4">
-                  <dt className="label text-gold-ink">{k}</dt>
-                  <dd className="mt-1.5 font-sans text-[0.9375rem] leading-relaxed text-ink">{v}</dd>
-                </div>
-              ))}
+              {glance.map(({ k, icon, v }) => {
+                const Icon = icons[icon]
+                return (
+                  <div key={k} className="border-b border-rule py-4">
+                    <dt className="label flex items-center gap-2 text-gold-ink">
+                      <Icon size={14} strokeWidth={1.75} aria-hidden className="shrink-0" />
+                      {k}
+                    </dt>
+                    <dd className="mt-1.5 font-sans text-[0.9375rem] leading-relaxed text-ink">{v}</dd>
+                  </div>
+                )
+              })}
             </dl>
           </Reveal>
         </div>

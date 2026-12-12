@@ -15,6 +15,7 @@ import {
   working,
 } from '../data/about'
 import { groupIcons } from '../components/site/Experience'
+import { icons } from '../components/site/icons'
 import { Button, Chip, Reveal, SectionHead } from '../components/site/primitives'
 
 // Shared page width and side padding, same as every homepage section
@@ -24,7 +25,7 @@ const wrap = 'mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10'
 const ruledHead = 'border-b border-ink pb-2 font-display text-xl font-semibold italic text-ink'
 
 // "More about me": the long version of the résumé. A dark opening with a
-// contents list, then seven sections: summary, each role in depth, AI work,
+// contents list, then seven sections: summary, AI work, each role in depth,
 // industries, every skill explained, every system, and what I am like to
 // work with. Ends with the résumé and contact buttons.
 export default function AboutPage() {
@@ -97,8 +98,8 @@ export default function AboutPage() {
                 <h3 className={ruledHead}>Now</h3>
                 <ul className="mt-1">
                   {hero.roles.map(r => (
-                    <li key={r} className="border-b border-rule py-3 font-sans text-[0.9375rem] text-ink">
-                      {r}
+                    <li key={r.text} className="border-b border-rule py-3 font-sans text-[0.9375rem] text-ink">
+                      {r.text}
                     </li>
                   ))}
                   <li className="border-b border-rule py-3 font-sans text-[0.9375rem] text-ink">{hero.location}</li>
@@ -124,49 +125,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── 2. Each role in depth: company and dates on the left, the story on the right ── */}
-      <section id="roles" aria-labelledby="roles-title" className="border-t border-rule bg-paper py-20 md:py-28">
-        <div className={wrap}>
-          <SectionHead
-            id="roles"
-            title="Experience in depth"
-            deck="What I owned in each role, and what changed while I was there."
-          />
-          <div>
-            {roleStories.map((r, i) => (
-              <Reveal
-                as="article"
-                key={r.company}
-                className={`grid gap-6 py-12 md:grid-cols-12 md:gap-10 ${i === 0 ? 'pt-0' : 'border-t border-rule'}`}
-              >
-                <div className="md:col-span-4">
-                  <p className="tnum font-sans text-[0.8125rem] font-medium text-muted">{r.dates}</p>
-                  <h3 className="mt-2 font-display text-[clamp(2rem,3.4vw,2.75rem)] font-semibold leading-[1] tracking-[-0.01em] text-ink">
-                    {r.company}
-                  </h3>
-                  <p className="mt-2 font-sans text-[0.9375rem] font-medium text-gold-ink">{r.title}</p>
-                  {r.note && <p className="mt-1 font-sans text-[0.8125rem] text-muted">{r.note}</p>}
-                  <p className="label mt-5 text-muted">{r.industry}</p>
-                </div>
-                <div className="md:col-span-8">
-                  {r.paragraphs.map(p => (
-                    <p key={p} className="mb-4 max-w-[64ch] font-body text-[1.0313rem] leading-[1.8] text-body">
-                      {p}
-                    </p>
-                  ))}
-                  {/* What the job left me with */}
-                  <p className="mt-7 max-w-[64ch] border-l-2 border-gold pl-5 font-display text-[1.375rem] font-medium italic leading-snug text-ink">
-                    <span className="label mb-1.5 block not-italic text-gold-ink">What I took from it</span>
-                    {r.carried}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 3. AI work (dark, like the Agents section on the homepage) ── */}
+      {/* ── 2. AI work, moved up so the page leads with it (dark, like the Agents section on the homepage) ── */}
       <section id="ai" aria-labelledby="ai-title" className="bg-ink py-20 text-cream md:py-28">
         <div className={wrap}>
           <SectionHead
@@ -232,18 +191,67 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* ── 3. Each role in depth: company and dates on the left, the story on the right ── */}
+      <section id="roles" aria-labelledby="roles-title" className="bg-paper py-20 md:py-28">
+        <div className={wrap}>
+          <SectionHead
+            id="roles"
+            title="Experience in depth"
+            deck="What I owned in each role, and what changed while I was there."
+          />
+          <div>
+            {roleStories.map((r, i) => (
+              <Reveal
+                as="article"
+                key={r.company}
+                className={`grid gap-6 py-12 md:grid-cols-12 md:gap-10 ${i === 0 ? 'pt-0' : 'border-t border-rule'}`}
+              >
+                <div className="md:col-span-4">
+                  <p className="tnum font-sans text-[0.8125rem] font-medium text-muted">{r.dates}</p>
+                  <h3 className="mt-2 font-display text-[clamp(2rem,3.4vw,2.75rem)] font-semibold leading-[1] tracking-[-0.01em] text-ink">
+                    {r.company}
+                  </h3>
+                  <p className="mt-2 font-sans text-[0.9375rem] font-medium text-gold-ink">{r.title}</p>
+                  {r.note && <p className="mt-1 font-sans text-[0.8125rem] text-muted">{r.note}</p>}
+                  <p className="label mt-5 text-muted">{r.industry}</p>
+                </div>
+                <div className="md:col-span-8">
+                  {r.paragraphs.map(p => (
+                    <p key={p} className="mb-4 max-w-[64ch] font-body text-[1.0313rem] leading-[1.8] text-body">
+                      {p}
+                    </p>
+                  ))}
+                  {/* What the job left me with */}
+                  <p className="mt-7 max-w-[64ch] border-l-2 border-gold pl-5 font-display text-[1.375rem] font-medium italic leading-snug text-ink">
+                    <span className="label mb-1.5 block not-italic text-gold-ink">What I took from it</span>
+                    {r.carried}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── 4. Industries: four ruled columns ── */}
-      <section id="industries" aria-labelledby="industries-title" className="bg-paper py-20 md:py-28">
+      <section id="industries" aria-labelledby="industries-title" className="border-t border-rule bg-paper py-20 md:py-28">
         <div className={wrap}>
           <SectionHead id="industries" title="Across industries" />
           <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {industries.map(ind => (
-              <Reveal key={ind.name} className="border-t border-ink pt-4">
-                <h3 className="font-display text-[1.625rem] font-semibold leading-tight text-ink">{ind.name}</h3>
-                <p className="mt-1 font-sans text-[0.8125rem] font-medium text-gold-ink">{ind.where}</p>
-                <p className="mt-3 font-body text-[0.9688rem] leading-[1.7] text-body">{ind.body}</p>
-              </Reveal>
-            ))}
+            {industries.map(ind => {
+              // One icon per industry, same size and colour as the Systems section icons
+              const Icon = icons[ind.icon]
+              return (
+                <Reveal key={ind.name} className="border-t border-ink pt-4">
+                  <h3 className="flex items-center gap-2.5 font-display text-[1.625rem] font-semibold leading-tight text-ink">
+                    <Icon size={17} aria-hidden className="shrink-0 text-gold-ink" />
+                    {ind.name}
+                  </h3>
+                  <p className="mt-1 font-sans text-[0.8125rem] font-medium text-gold-ink">{ind.where}</p>
+                  <p className="mt-3 font-body text-[0.9688rem] leading-[1.7] text-body">{ind.body}</p>
+                </Reveal>
+              )
+            })}
           </div>
           <Reveal>
             <p className="mt-14 max-w-[46ch] font-display text-[clamp(1.5rem,2.6vw,2rem)] font-medium italic leading-[1.3] text-ink">

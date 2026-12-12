@@ -12,8 +12,9 @@ export default function Footer() {
       head: 'This site',
       items: [
         { label: 'Home', href: '/' },
-        { label: 'Experience', href: `${prefix}#experience` },
+        { label: 'AI work', href: `${prefix}#ai` },
         { label: 'Role fit', href: `${prefix}#fit` },
+        { label: 'Experience', href: `${prefix}#experience` },
         { label: 'All projects', href: '/projects' },
         { label: 'Contact', href: `${prefix}#contact` },
       ],

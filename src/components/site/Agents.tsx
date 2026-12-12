@@ -1,6 +1,13 @@
 import { ArrowUpRight } from 'lucide-react'
 import { agents, stack } from '../../data/content'
+import { icons } from './icons'
 import { Reveal, SectionHead } from './primitives'
+
+// The small line icon in front of an agent's name
+function AgentIcon({ icon }: { icon: string }) {
+  const Icon = icons[icon]
+  return <Icon size={17} strokeWidth={1.5} aria-hidden className="shrink-0 text-gold-ink" />
+}
 
 // Agents & automations: a compact two-column list of what each agent does,
 // with a link where the agent is public, and the tools they are built with.
@@ -14,7 +21,8 @@ export default function Agents() {
           <ul className="grid gap-x-12 border-t border-rule md:grid-cols-2">
             {agents.map(a => (
               <li key={a.name} className="border-b border-rule py-5">
-                <h3 className="font-sans text-[1rem] font-semibold text-ink">
+                <h3 className="flex items-center gap-2.5 font-sans text-[1rem] font-semibold text-ink">
+                  <AgentIcon icon={a.icon} />
                   {a.href ? (
                     <a href={a.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1">
                       <span className="ink-link">{a.name}</span>

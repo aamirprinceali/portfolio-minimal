@@ -1,6 +1,7 @@
 import { motion, useMotionValue, useSpring } from 'framer-motion'
 import { ArrowDownToLine, ArrowRight } from 'lucide-react'
 import { hero, links } from '../../data/content'
+import { icons } from './icons'
 import { Button, easeOut } from './primitives'
 
 // Each line of the intro rises into place, one after the other
@@ -81,14 +82,21 @@ export default function Hero() {
 
           <motion.p
             variants={rise}
-            className="mt-7 max-w-[36ch] font-body text-[clamp(1.125rem,1.9vw,1.375rem)] leading-[1.55] text-cream"
+            className="mt-7 max-w-[40ch] font-body text-[clamp(1.125rem,1.9vw,1.375rem)] leading-[1.55] text-cream"
           >
             {hero.lead}
           </motion.p>
-          <motion.ul variants={rise} className="mt-6 space-y-1 font-sans text-[0.9375rem] text-cream-dim">
-            {hero.roles.map(r => (
-              <li key={r}>{r}</li>
-            ))}
+          {/* Current roles, each with a small gold icon */}
+          <motion.ul variants={rise} className="mt-6 space-y-1.5 font-sans text-[0.9375rem] text-cream-dim">
+            {hero.roles.map(r => {
+              const Icon = icons[r.icon]
+              return (
+                <li key={r.text} className="flex items-center gap-2.5">
+                  <Icon size={15} strokeWidth={1.5} aria-hidden className="shrink-0 text-gold" />
+                  {r.text}
+                </li>
+              )
+            })}
           </motion.ul>
 
           <motion.div variants={rise} className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

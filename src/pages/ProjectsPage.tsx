@@ -18,12 +18,12 @@ const contents = [
 export default function ProjectsPage() {
   // This page has its own browser-tab title and search description
   useEffect(() => {
-    document.title = 'Projects by Aamir Ali | Dashboards, AI agents and live services'
+    document.title = 'Projects | Aamir Ali: AI agents, dashboards and tools I built'
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute(
         'content',
-        'Everything Aamir Ali has built: an onboarding reporting system, a merchant review AI agent, Ask AI Receptionist, Recovery House Finder and more, with screenshots.'
+        'AI agents, reporting dashboards and live products built by Aamir Ali: a merchant review agent, an onboarding command center, an AI phone receptionist and more.'
       )
   }, [])
 

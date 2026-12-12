@@ -9,16 +9,16 @@ export const aboutIntro = {
   standfirst:
     'The résumé is the short version. This is the longer one: what each job involved, how I use AI at work, the skills and systems behind it, and what I am like to manage and to work beside.',
   // Used for the browser tab and search results
-  metaTitle: 'More about Aamir Ali | Experience, skills and AI work',
+  metaTitle: 'More about Aamir Ali | AI work, experience and skills',
   metaDescription:
-    'Aamir Ali’s experience in detail: merchant onboarding at Covered Care, team leadership at HelloHero, enrollment at Hazel Health, admissions at Lighthouse Recovery, plus AI tools, skills and systems.',
+    'How Aamir Ali uses AI at work, and his experience in detail: merchant onboarding at Covered Care, team leadership at HelloHero, enrollment at Hazel Health, admissions at Lighthouse Recovery, plus skills and systems.',
 }
 
 // The contents list at the top of the page, in reading order
 export const aboutContents = [
   { id: 'summary', label: 'In short' },
-  { id: 'roles', label: 'Experience in depth' },
   { id: 'ai', label: 'AI work' },
+  { id: 'roles', label: 'Experience in depth' },
   { id: 'industries', label: 'Industries' },
   { id: 'skills', label: 'Skills' },
   { id: 'systems', label: 'Systems' },
@@ -119,21 +119,25 @@ export const aiWork = {
 export const industries = [
   {
     name: 'Healthcare fintech',
+    icon: 'Landmark',
     where: 'Covered Care',
     body: 'Merchant and aggregator onboarding, ACH forms and contracts, compliance requirements, and fraud review before approval.',
   },
   {
     name: 'Health tech',
+    icon: 'HeartPulse',
     where: 'HelloHero · Hazel Health',
     body: 'High-volume enrollment from referral to service, care coordination, program partners, and quality audits.',
   },
   {
     name: 'Behavioral health',
+    icon: 'HandHeart',
     where: 'Lighthouse Recovery · sober living',
     body: 'Admissions, needs assessments, and guiding families through sensitive decisions alongside clinical, housing and insurance teams.',
   },
   {
     name: 'Small business',
+    icon: 'Store',
     where: 'Brick by Brick Ops',
     body: 'My consulting practice. I set up lead follow-up, scheduling, reporting and AI tools for small businesses.',
   },
@@ -247,5 +251,5 @@ export const working = [
 // ── Closing ──────────────────────────────────────────────────────────────────
 export const closing = {
   title: 'Where I fit',
-  body: 'I fit best where a company needs someone to get customers up and running and keep them looked after. That can be onboarding, implementation, customer operations, or leading the team that does that work. I am comfortable in front of clients and just as comfortable behind the scenes fixing the process, and I like a hard problem. I have managed people and I am ready to do it again. I am based in Plano, Texas and open to remote.',
+  body: 'I fit best where a company needs someone to get customers up and running and keep them looked after. That can be onboarding, implementation, customer operations, AI automation, or leading the team that does that work. I am comfortable in front of clients and just as comfortable behind the scenes fixing the process, and I like a hard problem. I have managed people and I am ready to do it again. I am based in Plano, Texas and open to remote.',
 }
