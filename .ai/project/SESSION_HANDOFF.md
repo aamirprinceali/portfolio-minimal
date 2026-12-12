@@ -1,5 +1,16 @@
 # Session Handoff — Portfolio Minimal
 
+## 2026-12-12 AI recruiter pass (branch `facelift-2026-12-08`, commit a38f383d, pushed, NOT merged, not live)
+- Why: Aamir is applying to AI roles (AI automation, AI solutions, implementation). The site now says so in the first two screens. Look unchanged (ink / paper / gold).
+- Homepage order now: Hero · The short version · **How I put AI to work (new, `Ai.tsx`)** · Three things I built · What are you hiring for? · Experience · Brick by Brick · Contact.
+- Headline is `Operations & AI Automation`. "AI enablement" was dropped on purpose: the résumé proves building and automating, not training others. Do not bring it back without new proof.
+- Role picker opens on "AI automation", then Onboarding. Glance has a "Builds with" row. Icons: one shared map `src/components/site/icons.ts`, icon names live in the copy files.
+- `/about` now leads with "How I use AI". New `public/llms.txt`; robots allows AI crawlers; head tags and JSON-LD updated (knowsAbout, three Google AI certificates).
+- Plan + review record: `docs/plans/2026-12-12-ai-recruiter-pass.md` (Revision 1 lists what the reviewer caught).
+- Checked: build passes; all three pages at 1440, 1180, 1024, 768, 390, 320 in Chrome with no sideways scroll and no console errors; role picker tabs; nav AI link; contact form posts to Web3Forms (send intercepted, not delivered).
+- NOT checked: Safari / WebKit (no matching WebKit installed on this Mac; needs Aamir's own look or `npx playwright install webkit`). `npm run lint` has no config file (was already broken).
+- Waiting on Aamir: (1) look on phone and Safari, then say go live; (2) sign off new lines in his voice: hero headline and lead, the pitch sentence "That last part is where AI comes in...", the AI automation lead in the role picker; (3) résumé PDF headline still says "Customer Operations & Experience Manager", decide whether to match; (4) still open from 12-09: top three projects, Brick by Brick back-link.
+
 ## 2026-12-09 facelift + restructure (branch `facelift-2026-12-08`, pushed, NOT merged, not live)
 - Vercel preview of the branch: https://portfolio-minimal-pdm75qrvl-aamirprincealis-projects.vercel.app (/, /about, /projects all load).
 - Three pages now. `/` = Hero (color portrait, mouse glow) · The short version (elevator pitch, no statistics) · What are you hiring for? (role picker, dark) · Experience (results strip that counts up, timeline, core skills) · Three things I built (cards) · Brick by Brick · Contact. `/about` = the long résumé page (roles in depth, AI, industries, all 17 skills, every system, working with me, where I fit). `/projects` = case studies, six builds, agents, earlier projects, Brick by Brick.
