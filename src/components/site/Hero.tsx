@@ -83,7 +83,7 @@ export default function Hero() {
 
           <motion.p
             variants={rise}
-            className="mt-7 max-w-[40ch] font-body text-[clamp(1.125rem,1.9vw,1.375rem)] leading-[1.55] text-cream"
+            className="mt-7 max-w-[46ch] font-body text-[clamp(1.125rem,1.9vw,1.375rem)] leading-[1.55] text-cream"
           >
             {hero.lead}
           </motion.p>

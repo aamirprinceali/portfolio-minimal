@@ -25,7 +25,7 @@ export const links = {
 // numbers stay inside each role in the Experience section.
 export const hero = {
   title: 'Operations & AI Automation',
-  lead: 'I run merchant onboarding and customer operations, and I build the software that work depends on, from reporting systems to AI agents.',
+  lead: 'I run merchant onboarding and customer operations, and I build the software that work depends on, from reporting systems to AI agents. I have done that work from the admissions phones to leading a team, across healthcare fintech, health tech and behavioral health.',
   // `icon` names the small icon beside each line (drawings live in components/site/icons.ts)
   roles: [
     { icon: 'Briefcase', text: 'Onboarding & Operations Analyst, Covered Care' },
@@ -45,6 +45,7 @@ export const pitch = {
   paragraphs: [
     'Today I run merchant onboarding at a healthcare fintech company and build the software my team works in, including an AI agent that takes the first pass at every merchant review.',
     'The years between taught me this work from every seat. I have taken the calls, managed the pipeline, been promoted on performance, built a team and led it, and written the procedures it ran on. I have guided families through admissions decisions and worked through a merchant’s paperwork with Finance and Compliance, and in both the job was to get someone to a clear next step.',
+    'Leading people has been part of that for some time. At HelloHero I built an operations and care coordination team and set the procedures, measures and escalation paths it worked by. At Covered Care I train the onboarding analysts and review their work.',
     'When a process is slow I map it and write it down, then build what keeps it fixed. Often that is an AI agent that does the first pass and leaves the decision with a person. Because I have done this work from the phones up, the tools I build fit the way the work is actually done.',
     'On my own time I built an AI phone receptionist for small businesses and the voice engine behind it, and I run a small consulting practice. That work is below.',
     'In each of those roles someone was waiting on an answer, and I have built my work around getting it to them.',
