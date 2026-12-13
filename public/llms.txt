@@ -4,9 +4,9 @@
 
 ## Pages
 
-- [Portfolio home](https://portfolio-minimal.vercel.app/): A short account of who he is, four featured projects, his experience by role, and contact details.
-- [About Aamir Ali](https://portfolio-minimal.vercel.app/about): Where he started, each role in depth, how he works with AI, and his skills and tools.
-- [Projects](https://portfolio-minimal.vercel.app/projects): Four featured projects in full, the rest of what he has built, and his agents and automations, with screenshots.
+- [Portfolio home](https://portfolio-minimal-mu.vercel.app/): A short account of who he is, four featured projects, his experience by role, and contact details.
+- [About Aamir Ali](https://portfolio-minimal-mu.vercel.app/about): Where he started, each role in depth, how he works with AI, and his skills and tools.
+- [Projects](https://portfolio-minimal-mu.vercel.app/projects): Four featured projects in full, the rest of what he has built, and his agents and automations, with screenshots.
 
 ## Experience
 
@@ -59,4 +59,4 @@
 - Phone: (972) 214-4380
 - LinkedIn: https://www.linkedin.com/in/aamirnali/
 - GitHub: https://github.com/aamirprinceali
-- Résumé (PDF): https://portfolio-minimal.vercel.app/Aamir-Ali-Resume.pdf
+- Résumé (PDF): https://portfolio-minimal-mu.vercel.app/Aamir-Ali-Resume.pdf

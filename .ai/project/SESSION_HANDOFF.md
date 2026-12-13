@@ -1,5 +1,12 @@
 # Session Handoff — Portfolio Minimal
 
+## 2026-12-13 evening: LIVE on main (commit after 1c1dda02)
+- Aamir approved the refined pass ("so much better") and said go live. main fast-forwarded and pushed; Vercel production is READY.
+- The real live address is **https://portfolio-minimal-mu.vercel.app**. `portfolio-minimal.vercel.app` belongs to someone else (an unrelated page titled "Portfolio"); every older note that names it is wrong. Page tags, sitemap, robots and llms.txt now point at the -mu address.
+- Added per his ask: a second sentence in the hero lead and a leadership paragraph in the home About.
+- Open: he wants a better address. `aamirali.vercel.app` looked free on 12-13 (adding it needs his yes; the tool call was blocked without it). Paid options that looked unregistered: aamirali.dev, aamirali.co, aamir-ali.com (he buys, never me). After the pick, replace the -mu address in index.html, public/llms.txt, sitemap.xml, robots.txt.
+- Still not checked: Safari / WebKit.
+
 ## 2026-12-13 Refined pass (branch `facelift-2026-12-08`, pushed, NOT merged, not live)
 - Why: Aamir rejected the 12-12 pass as "tacky and desperate" (a statistic in the hero, a stat strip, a role picker that pitched). Rule now: NO numbers and no selling on the opening page or in any summary; numbers only inside each role's experience. Refined, tactful voice.
 - Home is five parts: Hero · About (the only summary, plus three "what I do" lines) · Selected work (four featured projects, list on the left, screenshot swaps on the right) · Experience (résumé timeline, numbers live here) · Contact. Removed: How I put AI to work, the role picker, the four-number strip, the Brick by Brick block.
