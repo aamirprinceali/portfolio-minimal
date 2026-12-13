@@ -1,7 +1,7 @@
 import { useRef, type ReactNode } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'framer-motion'
-import { ArrowDownToLine, ArrowRight } from 'lucide-react'
-import { glance, links, pitch } from '../../data/content'
+import { ArrowRight } from 'lucide-react'
+import { glance, pitch, whatIDo } from '../../data/content'
 import { icons } from './icons'
 import { Button, Reveal, SectionHead } from './primitives'
 
@@ -27,8 +27,9 @@ function Line({
   )
 }
 
-// The short version: an elevator pitch with no statistics, quick facts beside
-// it, and a clear route into the full About page.
+// About, the homepage summary: a short account with no statistics, quick
+// facts beside it, three lines on the kinds of work I do, and one route into
+// the full About page.
 export default function About() {
   const story = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({ target: story, offset: ['start 85%', 'end 60%'] })
@@ -48,7 +49,7 @@ export default function About() {
                 range={[i / lines.length, (i + 1) / lines.length]}
                 className={
                   i === 0
-                    ? 'mb-8 max-w-[30ch] font-display text-[clamp(1.625rem,3vw,2.25rem)] font-medium leading-[1.25] text-ink'
+                    ? 'mb-8 max-w-[32ch] font-display text-[clamp(1.625rem,3vw,2.25rem)] font-medium leading-[1.25] text-ink'
                     : 'mb-5 max-w-[60ch] font-body text-[1.0625rem] leading-[1.8] text-body md:text-[1.125rem]'
                 }
               >
@@ -58,12 +59,8 @@ export default function About() {
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button href="/about" variant="ink">
-                Read the full story
+                More about me
                 <ArrowRight size={17} aria-hidden />
-              </Button>
-              <Button href={links.resume} variant="outline" download>
-                <ArrowDownToLine size={17} aria-hidden />
-                Download résumé
               </Button>
             </div>
           </div>
@@ -87,6 +84,22 @@ export default function About() {
             </dl>
           </Reveal>
         </div>
+
+        {/* What I do, in three lines */}
+        <ul className="mt-16 grid gap-x-10 gap-y-8 md:mt-20 md:grid-cols-3">
+          {whatIDo.map((w, i) => {
+            const Icon = icons[w.icon]
+            return (
+              <Reveal as="li" key={w.head} delay={i * 0.06} className="border-t border-ink pt-5">
+                <h3 className="flex items-center gap-2.5 font-display text-[1.625rem] font-semibold leading-tight text-ink">
+                  <Icon size={18} strokeWidth={1.5} aria-hidden className="shrink-0 text-gold-ink" />
+                  {w.head}
+                </h3>
+                <p className="mt-2.5 max-w-[40ch] font-body text-[0.9688rem] leading-[1.7] text-body">{w.body}</p>
+              </Reveal>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )

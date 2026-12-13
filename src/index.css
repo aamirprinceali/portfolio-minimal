@@ -146,6 +146,32 @@ html { scrollbar-color: #C9BFA9 var(--color-paper); }
   .card-link:hover .ink-link { background-size: 100% 1px; }
 }
 
+/* Outline buttons: colour wipes in from the left on hover, text flips to stay readable */
+.btn-fill { position: relative; isolation: isolate; overflow: hidden; }
+.btn-fill::before {
+  content: "";
+  position: absolute; inset: 0; z-index: -1;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+.btn-fill-gold::before { background: var(--color-gold); }
+.btn-fill-ink::before { background: var(--color-ink); }
+@media (hover: hover) and (pointer: fine) {
+  .btn-fill:hover::before { transform: scaleX(1); }
+  .btn-fill-gold:hover { color: var(--color-ink); border-color: var(--color-gold); }
+  .btn-fill-ink:hover { color: var(--color-cream); border-color: var(--color-ink); }
+}
+
+/* Selected work: the four screenshots sit on top of each other and the
+   current one fades up; the others wait underneath */
+.stack-shot {
+  opacity: 0;
+  transform: scale(1.03);
+  transition: opacity 0.45s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+}
+.stack-shot[data-on="true"] { opacity: 1; transform: none; }
+
 /* Hero glow: a wide, faint gold light that follows the mouse */
 .glow { background: radial-gradient(closest-side, rgba(201, 168, 76, 0.13), transparent); }
 @media (hover: none), (prefers-reduced-motion: reduce) { .glow { display: none; } }

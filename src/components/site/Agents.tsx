@@ -13,9 +13,13 @@ function AgentIcon({ icon }: { icon: string }) {
 // with a link where the agent is public, and the tools they are built with.
 export default function Agents() {
   return (
-    <section id="agents" aria-labelledby="agents-title" className="bg-paper pb-20 md:pb-28">
+    <section id="agents" aria-labelledby="agents-title" className="border-t border-rule bg-surface py-20 md:py-28">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10">
-        <SectionHead id="agents" title="Agents and automations" />
+        <SectionHead
+          id="agents"
+          title="Agents and automations"
+          deck="The smaller things that run in the background, at work and in my own projects."
+        />
 
         <Reveal>
           <ul className="grid gap-x-12 border-t border-rule md:grid-cols-2">
@@ -24,7 +28,12 @@ export default function Agents() {
                 <h3 className="flex items-center gap-2.5 font-sans text-[1rem] font-semibold text-ink">
                   <AgentIcon icon={a.icon} />
                   {a.href ? (
-                    <a href={a.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1">
+                    // Links to this site stay in the tab; outside links open a new one
+                    <a
+                      href={a.href}
+                      {...(a.href.startsWith('/') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+                      className="inline-flex items-center gap-1"
+                    >
                       <span className="ink-link">{a.name}</span>
                       <ArrowUpRight size={15} aria-hidden className="text-gold-ink" />
                     </a>

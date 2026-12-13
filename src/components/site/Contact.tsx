@@ -48,8 +48,8 @@ export default function Contact() {
               Let&rsquo;s talk.
             </h2>
             <p className="mt-6 max-w-[42ch] font-body text-lg leading-relaxed text-cream-dim">
-              Open to operations, onboarding, implementation and AI automation roles, and to select consulting projects.
-              Replies within one business day.
+              If something here is relevant to a role or a project, I would be glad to hear from you. I reply within one
+              business day.
             </p>
           </Reveal>
 

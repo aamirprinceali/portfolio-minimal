@@ -20,20 +20,12 @@ export const links = {
     'https://calendar.google.com/calendar/appointments/schedules/AcZssZ2_cAqBz1X8swu4P4EDKS5rFfR-RtTByScJiaGaE6utGysncTxUpZbB_pfW-azdpyjW1sSCg17D',
 }
 
-// Homepage sections, in reading order. Used by the nav (to highlight where
-// you are) and the footer.
-export const sections = [
-  { id: 'about', label: 'About' },
-  { id: 'fit', label: 'Role fit' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'contact', label: 'Contact' },
-]
-
 // ── Hero ─────────────────────────────────────────────────────────────────────
+// No statistics here on purpose: the opening screen says what I do, and the
+// numbers stay inside each role in the Experience section.
 export const hero = {
   title: 'Operations & AI Automation',
-  lead: 'I run onboarding and customer operations, and I build the AI agents, automations and dashboards the team runs on. One of them cut a 30-40 minute review to 10.',
+  lead: 'I run merchant onboarding and customer operations, and I build the software that work depends on, from reporting systems to AI agents.',
   // `icon` names the small icon beside each line (drawings live in components/site/icons.ts)
   roles: [
     { icon: 'Briefcase', text: 'Onboarding & Operations Analyst, Covered Care' },
@@ -42,232 +34,177 @@ export const hero = {
   location: 'Plano, TX · Open to remote',
 }
 
-// ── The short version (homepage pitch) ───────────────────────────────────────
-// An elevator pitch: no statistics here on purpose. The numbers live in the
-// Experience section and the résumé.
+// ── About (homepage summary) ─────────────────────────────────────────────────
+// The only summary on the site. No statistics: it is here to make someone
+// want to read the About page, the experience and the projects.
 export const pitch = {
-  title: 'The short version',
+  title: 'About',
   // First paragraph is set large, like the opening of a magazine feature
   opener:
-    'My first job in this field was answering the phone at a recovery center. The people calling were families having one of the hardest days of their lives, and a missed follow-up had real consequences for them.',
+    'My first job in this field was answering the phone at a recovery center, for families on one of the hardest days of their lives.',
   paragraphs: [
-    'I have carried that into every job since. Behind every application, ticket and follow-up there is a person waiting on an answer, and I work like it.',
-    'Since then I have been promoted, built a team and led it, and taken over onboarding at a healthcare fintech company, where I lead the analysts and own the process from the first application to a live customer.',
-    'I am comfortable on both sides of the work. Put me in front of a client and I will earn their trust. Put me behind the scenes and I will find what is slowing the team down, fix it, write it down, and build the dashboard or AI tool that keeps it fixed.',
-    'That last part is where AI comes in. I build agents and automations for the slow, repeated steps, and I keep a person on the final call.',
-    'Onboarding, implementation, AI automation, customer operations, leading a team. If the job is getting people from interested to up and running without dropping anyone on the way, that is my kind of work.',
+    'Today I run merchant onboarding at a healthcare fintech company and build the software my team works in, including an AI agent that takes the first pass at every merchant review.',
+    'The years between taught me this work from every seat. I have taken the calls, managed the pipeline, been promoted on performance, built a team and led it, and written the procedures it ran on. I have guided families through admissions decisions and worked through a merchant’s paperwork with Finance and Compliance, and in both the job was to get someone to a clear next step.',
+    'When a process is slow I map it and write it down, then build what keeps it fixed. Often that is an AI agent that does the first pass and leaves the decision with a person. Because I have done this work from the phones up, the tools I build fit the way the work is actually done.',
+    'On my own time I built an AI phone receptionist for small businesses and the voice engine behind it, and I run a small consulting practice. That work is below.',
+    'In each of those roles someone was waiting on an answer, and I have built my work around getting it to them.',
   ],
 }
 
-// Quick facts beside the pitch (no numbers)
+// Three lines on the kinds of work I do, each with its icon
+export const whatIDo = [
+  {
+    icon: 'ClipboardCheck',
+    head: 'Operations',
+    body: 'Onboarding, implementation and customer operations, from the first application to a customer who is live and looked after.',
+  },
+  {
+    icon: 'Bot',
+    head: 'AI and software',
+    body: 'AI agents, and the automations and reporting around them. I design and build them myself, and a person keeps the final call.',
+  },
+  {
+    icon: 'Users',
+    head: 'Leadership',
+    body: 'Leading a team day to day, and writing the procedures and measures it runs on.',
+  },
+]
+
+// Quick facts beside the summary (no numbers)
 export const glance = [
   { k: 'Now', icon: 'Briefcase', v: 'Onboarding & Operations Analyst at Covered Care. Founder of Brick by Brick Ops.' },
-  { k: 'Good fit for', icon: 'Target', v: 'Onboarding, implementation, customer operations and AI automation roles, as a team lead or manager too.' },
+  { k: 'Background', icon: 'Award', v: 'B.S. in Neuroscience, University of Texas at Dallas.' },
   { k: 'Builds with', icon: 'Wrench', v: 'Claude Code, ChatGPT, Gemini, n8n, Twilio and Supabase.' },
-  { k: 'Works', icon: 'ArrowLeftRight', v: 'Client-facing and behind the scenes.' },
   { k: 'Based', icon: 'MapPin', v: 'Plano, Texas. Open to remote.' },
 ]
 
-// ── How I put AI to work (homepage) ──────────────────────────────────────────
-// The rules, agents, tools and certificates shown here are the same ones on
-// /about and /projects; only the heading and one-line summary are new.
-export const aiHome = {
-  title: 'How I put AI to work',
-  deck: 'I use AI to get real operational work done faster, with a person checking the result.',
-  // One icon per rule in aiWork.rules (about.ts), in the same order
-  ruleIcons: ['ScanSearch', 'Link2', 'UserCheck'],
-}
-
-// ── What are you hiring for? (homepage role picker) ──────────────────────────
-// Each role shows the part of the résumé that matches it. Every proof line is
-// a résumé bullet in shorter words: nothing new is claimed.
-export interface Fit {
-  role: string
-  icon: string
-  lead: string
-  proof: string[]
-  more: { href: string; label: string }
-}
-
-export const fits: Fit[] = [
-  {
-    role: 'AI automation',
-    icon: 'Sparkles',
-    lead: 'I find the slow, repeated step, build the agent or automation for it, and keep a person on the final call.',
-    proof: [
-      'Built an AI agent that cut an operational review from 30-40 minutes to 10.',
-      'Automated document follow-ups took stalled applications reaching activation from 16% to 62%.',
-      'Built CRM-integrated email, SMS and call workflows at HelloHero, using AI tools in the design and reviewing every output before use.',
-      'Built KPI reporting and task dashboards on Azure and internal data.',
-      'I build with AI coding tools and check what they produce before anyone relies on it.',
-    ],
-    more: { href: '/about#ai', label: 'How I use AI at work' },
-  },
-  {
-    role: 'Onboarding',
-    icon: 'ClipboardCheck',
-    lead: 'This is my job today. I own merchant onboarding from the first application review through activation.',
-    proof: [
-      'Cut onboarding turnaround from 8 days to 1.',
-      'A 92% conversion rate across 60+ merchants and 100+ locations a month.',
-      'Automated document follow-ups took stalled applications reaching activation from 16% to 62%.',
-    ],
-    more: { href: '/about#roles', label: 'Read the Covered Care story' },
-  },
-  {
-    role: 'Implementation',
-    icon: 'Rocket',
-    lead: 'Different title, same work: getting a new customer set up, compliant and live, with every team that touches the handoff.',
-    proof: [
-      'Collect contracts, ACH forms and applications with aggregator partners, through to activation.',
-      'Work with Finance, Compliance, Sales, Product and Development to improve the process and the internal CRM.',
-      'Built CRM-integrated email, SMS and call workflows at HelloHero.',
-      'Wrote the SOPs and training resources the team runs on.',
-    ],
-    more: { href: '/about#systems', label: 'See the systems I use' },
-  },
-  {
-    role: 'Customer operations',
-    icon: 'Headset',
-    lead: 'I started on the phones and I still think like the person on the other end of the call.',
-    proof: [
-      'A 99% quality audit score at Hazel Health.',
-      'Ranked among top performers in call volume and conversion.',
-      'Guided clients and families through sensitive admissions decisions at Lighthouse Recovery.',
-      'Set service levels and escalation protocols at HelloHero.',
-    ],
-    more: { href: '/about#skills', label: 'See every skill, explained' },
-  },
-  {
-    role: 'Leading a team',
-    icon: 'Users',
-    lead: 'I have built a team, led one, and done the job I ask people to do.',
-    proof: [
-      'Lead two onboarding analysts: workload, training and quality reviews.',
-      'Built and led an operations and care coordination team at HelloHero.',
-      'Wrote the SOPs, KPI framework, service levels and escalation paths so expectations are on paper.',
-      'Promoted from Enrollment Coordinator to Advisor on performance.',
-    ],
-    more: { href: '/about#leading', label: 'What I am like to work with' },
-  },
-]
-
-// ── Top three projects (homepage cards) ──────────────────────────────────────
-// Each card opens its full write-up on the projects page.
-export const topProjects = [
-  {
-    title: 'Merchant review agent',
-    icon: 'Bot',
-    kind: 'AI agent · Covered Care',
-    pitch:
-      'An AI agent that does the first pass of every merchant review: customer reviews, complaints, the website, pricing and domain records. Every finding links to its source, and a 30-40 minute task now takes 10.',
-    image: { src: '/images/ops-review-agent.webp', alt: 'Merchant review report for a fictional dental practice with a suggested outcome and summary of checks.' },
-    note: 'Fictional sample merchant',
-    href: '/projects#work-merchant-review-agent',
-  },
-  {
-    title: 'Onboarding command center',
-    icon: 'ChartColumn',
-    kind: 'Reporting system · Covered Care',
-    pitch:
-      'The team’s daily operating view. KPIs, funnels and time to activate in one place, with every figure traceable to the merchants behind it.',
-    image: { src: '/images/onboarding-reporting.webp', alt: 'Onboarding reporting overview with KPI tiles above a status mix chart.' },
-    note: 'Fictional sample data',
-    href: '/projects#work-onboarding-reporting-and-command-center',
-  },
-  {
-    title: 'Ask AI Receptionist',
-    icon: 'PhoneCall',
-    kind: 'Live service · Built and run by me',
-    pitch:
-      'An AI phone receptionist for small businesses. It answers the call, takes the caller’s details and sends them to the owner. I built the voice engine, the site and the business around it.',
-    image: { src: '/images/projects/ask-ai-receptionist.jpg', alt: 'Home page of askaireceptionist.com, the AI phone receptionist service.' },
-    note: '',
-    href: '/projects#build-ask-ai-receptionist',
-  },
-]
-
-// Four results from the résumé (v9). `note` is the before figure.
-export const ledger = [
-  { label: 'Merchant onboarding turnaround', value: '1 day', note: 'from 8 days' },
-  { label: 'Onboarding conversion rate', value: '92%', note: '60+ merchants a month' },
-  { label: 'Stalled applications activated', value: '62%', note: 'from 16%' },
-  { label: 'Quality audit score', value: '99%', note: 'Hazel Health' },
-]
-
-// ── Featured work (three, large screenshots) ──────────────────────────
-export interface CaseStudy {
+// ── Selected work (four featured projects) ───────────────────────────────────
+// Shown as short previews on the homepage and as full write-ups at the top of
+// the projects page. Three are live products of my own; one runs at my job and
+// is shown with a fictional sample only.
+export interface Selected {
+  slug: string
   title: string
-  context: string
-  problem: string
-  built: string
-  result: string
+  icon: string
+  kind: string
+  // Homepage preview: two or three sentences, no numbers
+  blurb: string
+  // Projects page: the fuller account, as labelled parts
+  detail: { k: string; v: string }[]
   tags: string[]
-  // caption: shown under the screenshot (used to flag sample data)
-  image: { src: string; alt: string; width: number; height: number; caption?: string }
+  image: { src: string; alt: string; caption?: string }
   link?: { href: string; label: string }
 }
 
-// Employer tools are shown with fictional sample data only: no real merchants,
-// people, figures, or internal links.
-export const featured: CaseStudy[] = [
+export const selected: Selected[] = [
   {
-    title: 'Onboarding reporting and command center',
-    context: 'Covered Care · Internal reporting system',
-    problem:
-      'Onboarding data lived in exports, spreadsheets, and chat threads. There was no single view of the queue and no way to trace a number back to its source.',
-    built:
-      'A reporting system on onboarding exports and Microsoft SQL Server data in Azure. KPIs, funnels, and time to activate by path, vertical, and source, with data-health checks that reconcile every figure and drill-through to the merchants behind it. Around it: a work hub, activation tracking, the SOP library, and an operations agent that answers process questions from team documentation.',
-    result:
-      'The team’s daily operating view, used to find bottlenecks and hold turnaround as application volume grows.',
-    tags: ['JavaScript', 'SQL Server', 'Azure', 'KPI reporting'],
+    slug: 'ask-ai-receptionist',
+    title: 'Ask AI Receptionist',
+    icon: 'PhoneCall',
+    kind: 'Live service',
+    blurb:
+      'An AI phone receptionist for small businesses. It answers the call, takes the caller’s details and sends them to the owner. I built the voice engine, the website and the service around it.',
+    detail: [
+      {
+        k: 'What it is',
+        v: 'A done-for-you AI phone receptionist for small businesses. It answers the call, takes the caller’s details and sends them to the owner.',
+      },
+      {
+        k: 'What I built',
+        v: 'The whole service: the voice engine that takes the calls, the website, and the content system behind it. One content list produces a page for each industry, along with the sitemap and the llms.txt file AI assistants read, so the site can be found on Google and in AI search.',
+      },
+      { k: 'Where it stands', v: 'Live and open to customers at askaireceptionist.com.' },
+    ],
+    tags: ['Next.js', 'TypeScript', 'Tailwind', 'Motion'],
     image: {
-      src: '/images/onboarding-reporting.webp',
-      alt: 'Onboarding reporting overview with KPI tiles for applications, pipeline, active merchants, locations, time to activate, holds, and losses, above a status mix chart.',
-      width: 1600,
-      height: 1000,
-      caption: 'Shown with fictional sample data. Branding removed.',
+      src: '/images/projects/ask-ai-receptionist.jpg',
+      alt: 'Home page of askaireceptionist.com, the AI phone receptionist service.',
+    },
+    link: { href: 'https://askaireceptionist.com', label: 'askaireceptionist.com' },
+  },
+  {
+    slug: 'synapse-os',
+    title: 'Synapse OS',
+    icon: 'Sparkles',
+    kind: 'Voice AI engine',
+    blurb:
+      'The engine behind the receptionist. It answers inbound calls, handles common questions, qualifies the caller, books a consult and hands off to a person.',
+    detail: [
+      {
+        k: 'What it is',
+        v: 'The voice engine behind Ask AI Receptionist. It answers inbound calls, handles common questions, qualifies the caller, books a consult and hands off to a person.',
+      },
+      {
+        k: 'What I built',
+        v: 'One core engine with a swappable script pack for each industry, so a new kind of business needs new words and no new code. A caller who sounds distressed goes straight to a person.',
+      },
+      { k: 'Where it stands', v: 'Deployed, and running the calls behind Ask AI Receptionist.' },
+    ],
+    tags: ['Node.js', 'Voice AI', 'Fly.io'],
+    image: {
+      src: '/images/projects/synapse-os.jpg',
+      alt: 'Synapse OS dashboard showing calls handled by the AI receptionist.',
+      caption: 'Shown with sample data.',
     },
   },
   {
-    title: 'Merchant review agent',
-    context: 'Covered Care · AI tool for Compliance',
-    problem:
-      'Every merchant needs an operational review before approval. Done by hand, that meant a stack of browser tabs per merchant and results that varied by reviewer.',
-    built:
-      'An agent that runs the full check: Google, Yelp, and Trustpilot reviews, CFPB complaints, a capture of every page of the merchant’s website, the requested financing amount against actual and average procedure costs, and domain registration and age. It then drafts the review write-up.',
-    result:
-      'Operational review time went from 30-40 minutes to 10. Every finding carries its evidence and source link, anything it cannot verify is flagged, and the analyst makes the final call.',
+    slug: 'brick-by-brick',
+    title: 'Brick by Brick Ops',
+    icon: 'Blocks',
+    kind: 'Consulting practice',
+    blurb:
+      'My consulting practice for small businesses. I designed and built the site, its blog and two free tools: a website grader and a missed-call calculator.',
+    detail: [
+      {
+        k: 'What it is',
+        v: 'My consulting practice. I set up the systems small businesses run on: lead follow-up, scheduling, reporting and AI tools. It is separate from my employer.',
+      },
+      {
+        k: 'What I built',
+        v: 'The site, the blog, and two free tools: a website grader that scores any homepage and quotes the page for every finding, and a calculator for revenue lost to missed calls.',
+      },
+      { k: 'Where it stands', v: 'Live at brickbybrickops.com.' },
+    ],
+    tags: ['HTML', 'CSS', 'JavaScript', 'Vercel', 'Cloudflare'],
+    image: {
+      src: '/images/projects/brick-by-brick.jpg',
+      alt: 'Home page of brickbybrickops.com, Aamir’s consulting practice.',
+    },
+    link: { href: 'https://brickbybrickops.com', label: 'brickbybrickops.com' },
+  },
+  {
+    slug: 'operations-agent',
+    title: 'Operations review agent',
+    icon: 'ShieldCheck',
+    kind: 'AI agent · Covered Care',
+    blurb:
+      'An AI agent that does the first pass of every merchant review at my job. It gathers the evidence, links each finding to its source and leaves the decision with the analyst.',
+    detail: [
+      {
+        k: 'The problem',
+        v: 'Every merchant needs an operational review before approval. Done by hand, that meant a stack of browser tabs per merchant and results that varied by reviewer.',
+      },
+      {
+        k: 'What I built',
+        v: 'An agent that runs the full check: Google, Yelp and Trustpilot reviews, CFPB complaints, a capture of every page of the merchant’s website, the requested financing amount against actual and average procedure costs, and domain registration and age. It then drafts the review write-up.',
+      },
+      {
+        k: 'How it is used',
+        v: 'Each review now starts with the evidence already gathered. Every finding carries its source link, anything the agent cannot verify is flagged, and the analyst makes the final call.',
+      },
+    ],
     tags: ['JavaScript', 'Supabase', 'Google Places API', 'Web scraping'],
     image: {
       src: '/images/ops-review-agent.webp',
-      alt: 'Merchant review report for a fictional dental practice, with a suggested outcome, confidence level, section navigation, and an executive summary of website, review, pricing, and registration checks.',
-      width: 1600,
-      height: 1000,
+      alt: 'Review report for a fictional dental practice, with a suggested outcome, confidence level, section navigation, and a summary of website, review, pricing and registration checks.',
       caption: 'Shown with a fictional sample merchant.',
-    },
-  },
-  {
-    title: 'Managr',
-    context: 'Web app · Sober living operations',
-    problem:
-      'A treatment facility running several sober living homes had no single view of residents, required tasks, and house activity.',
-    built:
-      'One dashboard across every home: residents, chores, medications, drug tests, incidents, messaging, calendars, and reminders, with separate views for the owner and each house manager.',
-    result: 'Designed from years of working inside these homes, around how the facility actually runs.',
-    tags: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind'],
-    image: {
-      src: '/images/managr.webp',
-      alt: 'Managr dashboard with occupancy across four homes, flagged residents, overdue drug tests, and nightly report status.',
-      width: 1400,
-      height: 790,
-      caption: 'Shown with demo data.',
     },
   },
 ]
 
-// ── Projects I built and run (six, each with a screenshot) ───────────────────
-// Private dashboards are shown with sample data only.
+// ── More projects (each with a screenshot) ───────────────────────────────────
+// Employer tools and private dashboards are shown with sample data only: no
+// real merchants, people, figures, or internal links.
 export interface Build {
   slug: string
   title: string
@@ -281,49 +218,34 @@ export interface Build {
 
 export const builds: Build[] = [
   {
-    slug: 'ask-ai-receptionist',
-    title: 'Ask AI Receptionist',
-    kind: 'Live service',
+    slug: 'onboarding-command-center',
+    title: 'Onboarding command center',
+    kind: 'Reporting system · Covered Care',
     summary:
-      'A done-for-you AI phone receptionist for small businesses. It answers the call, takes the caller’s details and sends them to the owner.',
+      'The onboarding team’s daily operating view. KPIs, funnels and time to activate in one place, with every figure traceable to the merchants behind it.',
     built:
-      'I built the site to be found on Google and in AI search. One content list produces a page for each industry, plus the sitemap and the llms.txt file AI assistants read.',
-    tags: ['Next.js', 'TypeScript', 'Tailwind', 'Motion'],
+      'A reporting system on onboarding exports and Microsoft SQL Server data in Azure, with data-health checks that reconcile every figure. Around it: a work hub, activation tracking, the SOP library, and an agent that answers process questions from team documentation.',
+    tags: ['JavaScript', 'SQL Server', 'Azure', 'KPI reporting'],
     image: {
-      src: '/images/projects/ask-ai-receptionist.jpg',
-      alt: 'Home page of askaireceptionist.com, the AI phone receptionist service.',
-    },
-    link: { href: 'https://askaireceptionist.com', label: 'askaireceptionist.com' },
-  },
-  {
-    slug: 'synapse-os',
-    title: 'Synapse OS',
-    kind: 'Voice AI engine',
-    summary:
-      'The engine behind the receptionist. It answers inbound calls, handles common questions, qualifies the caller, books a consult and hands off to a person.',
-    built:
-      'One core engine with a swappable script pack per industry, so a new business type needs new words, not new code. If a caller sounds distressed, the call goes straight to a human.',
-    tags: ['Node.js', 'Voice AI', 'Fly.io'],
-    image: {
-      src: '/images/projects/synapse-os.jpg',
-      alt: 'Synapse OS dashboard showing calls handled by the AI receptionist.',
-      caption: 'Shown with sample data.',
+      src: '/images/onboarding-reporting.webp',
+      alt: 'Onboarding reporting overview with KPI tiles for applications, pipeline, active merchants, locations, time to activate, holds, and losses, above a status mix chart.',
+      caption: 'Shown with fictional sample data. Branding removed.',
     },
   },
   {
-    slug: 'brick-by-brick',
-    title: 'Brick by Brick Ops',
-    kind: 'Consulting practice',
+    slug: 'managr',
+    title: 'Managr',
+    kind: 'Web app · Sober living operations',
     summary:
-      'My consulting practice. I set up the systems small businesses run on: lead follow-up, scheduling, reporting and AI tools.',
+      'One dashboard for a treatment facility running several sober living homes: residents, chores, medications, drug tests, incidents, messaging, calendars and reminders.',
     built:
-      'I designed and built the site, the blog, and two free tools: a website grader that scores any homepage in about 20 seconds, and a calculator for revenue lost to missed calls.',
-    tags: ['HTML', 'CSS', 'JavaScript', 'Vercel', 'Cloudflare'],
+      'Separate views for the owner and each house manager, designed from years of working inside these homes, around how the facility actually runs.',
+    tags: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind'],
     image: {
-      src: '/images/projects/brick-by-brick.jpg',
-      alt: 'Home page of brickbybrickops.com, Aamir’s consulting practice.',
+      src: '/images/managr.webp',
+      alt: 'Managr dashboard with occupancy across four homes, flagged residents, overdue drug tests, and nightly report status.',
+      caption: 'Shown with demo data.',
     },
-    link: { href: 'https://brickbybrickops.com', label: 'brickbybrickops.com' },
   },
   {
     slug: 'mission-control',
@@ -418,14 +340,21 @@ export interface Agent {
 
 export const agents: Agent[] = [
   {
-    name: 'Merchant review agent',
+    name: 'Operations review agent',
     icon: 'ShieldCheck',
-    does: 'Checks reviews, website, phone numbers and addresses for fraud indicators. Review time: 30-40 minutes down to 10.',
+    does: 'Does the first pass of each merchant review at Covered Care: reviews, website, phone numbers and addresses, checked for fraud indicators, with a source on every finding.',
+    href: '/projects#operations-agent',
   },
   {
     name: 'Operations Q&A agent',
     icon: 'MessagesSquare',
     does: 'Answers team process questions from the SOP library, inside the reporting dashboard.',
+  },
+  {
+    name: 'AI phone receptionist',
+    icon: 'PhoneCall',
+    does: 'Answers calls, takes details, books consults and hands distressed callers to a person.',
+    href: 'https://askaireceptionist.com',
   },
   {
     name: 'Website grader',
@@ -439,15 +368,14 @@ export const agents: Agent[] = [
     does: 'Researches search demand, drafts two options in a trained voice, and publishes the one I approve.',
   },
   {
-    name: 'AI phone receptionist',
-    icon: 'PhoneCall',
-    does: 'Answers calls, takes details, books consults and hands distressed callers to a person.',
-    href: 'https://askaireceptionist.com',
+    name: 'Document follow-up automation',
+    icon: 'ClipboardCheck',
+    does: 'Follows up automatically on missing onboarding documents at Covered Care, so a stalled application keeps moving toward activation.',
   },
   {
-    name: 'Session wrap-up',
-    icon: 'GitCommitHorizontal',
-    does: 'Commits code, updates handoff notes, and logs progress to Mission Control at the end of every coding session.',
+    name: 'CRM outreach workflows',
+    icon: 'Link2',
+    does: 'Email, SMS and call workflows built inside the CRM at HelloHero to keep families engaged from referral to the start of services.',
   },
 ]
 

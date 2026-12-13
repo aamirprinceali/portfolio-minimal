@@ -1,35 +1,33 @@
 import { useEffect } from 'react'
 import { ArrowLeft } from 'lucide-react'
-import Work from '../components/site/Work'
+import Featured from '../components/site/Featured'
 import Projects from '../components/site/Projects'
 import Agents from '../components/site/Agents'
-import Practice from '../components/site/Practice'
 
 // What is on this page, in order (used for the contents list at the top)
 const contents = [
-  { id: 'work', label: 'Case studies' },
-  { id: 'projects', label: 'Built and run' },
-  { id: 'agents', label: 'Agents' },
-  { id: 'practice', label: 'Brick by Brick' },
+  { id: 'featured', label: 'Featured work' },
+  { id: 'more', label: 'More projects' },
+  { id: 'agents', label: 'Agents and automations' },
 ]
 
-// Every project on one page: three case studies from work, the six things I
-// built and run, the agents behind them, earlier projects, and my practice.
+// Every project on one page: the four featured ones in full, the rest of what
+// I have built, and the agents and automations that run in the background.
 export default function ProjectsPage() {
   // This page has its own browser-tab title and search description
   useEffect(() => {
-    document.title = 'Projects | Aamir Ali: AI agents, dashboards and tools I built'
+    document.title = 'Projects | Aamir Ali: AI agents, automations and products I built'
     document
       .querySelector('meta[name="description"]')
       ?.setAttribute(
         'content',
-        'AI agents, reporting dashboards and live products built by Aamir Ali: a merchant review agent, an onboarding command center, an AI phone receptionist and more.'
+        'AI agents, automations and live products built by Aamir Ali: an AI phone receptionist, the voice engine behind it, an operations review agent, a reporting system and more.'
       )
   }, [])
 
   return (
     <>
-      {/* ── Opening: title, one-paragraph promise, contents ── */}
+      {/* ── Opening: title, one paragraph, contents ── */}
       <header className="bg-ink text-cream">
         <div className="mx-auto max-w-[1200px] px-4 pb-16 pt-28 sm:px-6 md:pb-20 md:pt-36 lg:px-10">
           <a
@@ -40,12 +38,12 @@ export default function ProjectsPage() {
             <span className="ink-link">Back to the homepage</span>
           </a>
           <h1 className="mt-4 font-display text-[clamp(3rem,8vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.02em] text-gold">
-            Everything I have built
+            Projects
           </h1>
           <span aria-hidden className="mt-7 block h-px w-16 bg-gold" />
           <p className="mt-7 max-w-[52ch] font-body text-[clamp(1.125rem,1.9vw,1.375rem)] leading-[1.55] text-cream">
-            Some of these run inside my day job and some are businesses of my own. Each one has a screenshot and a
-            plain account of what it does and what I built.
+            Some of these run inside my day job and some are my own. Each has a screenshot and a plain account of what
+            it does and what I built.
           </p>
           <nav aria-label="On this page" className="mt-10 border-t border-cream/15 pt-6">
             <ol className="flex flex-wrap gap-x-8 gap-y-1 font-sans text-[0.9375rem]">
@@ -62,10 +60,9 @@ export default function ProjectsPage() {
         </div>
       </header>
 
-      <Work />
+      <Featured />
       <Projects />
       <Agents />
-      <Practice />
     </>
   )
 }

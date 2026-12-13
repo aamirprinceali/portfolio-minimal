@@ -2,8 +2,8 @@ import { useLocation } from 'react-router-dom'
 import { ArrowDownToLine } from 'lucide-react'
 import { hero, links } from '../../data/content'
 
-// Footer: who this is and how to reach him on the left, then three columns of
-// links (this site, the About page, elsewhere on the web), and a closing line.
+// Footer: who this is and how to reach him on the left, then two columns of
+// links (this site, elsewhere on the web), and a closing line.
 export default function Footer() {
   // Homepage sections are #id on the homepage and /#id from the other pages
   const prefix = useLocation().pathname === '/' ? '' : '/'
@@ -12,21 +12,10 @@ export default function Footer() {
       head: 'This site',
       items: [
         { label: 'Home', href: '/' },
-        { label: 'AI work', href: `${prefix}#ai` },
-        { label: 'Role fit', href: `${prefix}#fit` },
+        { label: 'About', href: '/about' },
         { label: 'Experience', href: `${prefix}#experience` },
-        { label: 'All projects', href: '/projects' },
+        { label: 'Projects', href: '/projects' },
         { label: 'Contact', href: `${prefix}#contact` },
-      ],
-    },
-    {
-      head: 'About me',
-      items: [
-        { label: 'The full story', href: '/about' },
-        { label: 'Experience in depth', href: '/about#roles' },
-        { label: 'How I use AI', href: '/about#ai' },
-        { label: 'Skills and systems', href: '/about#skills' },
-        { label: 'Working with me', href: '/about#leading' },
       ],
     },
     {
@@ -72,7 +61,7 @@ export default function Footer() {
           </div>
 
           {/* Link columns */}
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:col-span-7">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-10 md:col-span-5 md:col-start-8">
             {columns.map(col => (
               <div key={col.head}>
                 <p className="label text-cream/60">{col.head}</p>

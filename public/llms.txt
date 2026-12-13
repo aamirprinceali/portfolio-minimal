@@ -1,12 +1,12 @@
 # Aamir Ali
 
-> Aamir Ali is an operations professional in Plano, Texas, open to remote work. He runs client and merchant onboarding and customer operations, leads a team of two onboarding analysts at Covered Care, and builds the AI agents, workflow automations and reporting dashboards that the team runs on. He is looking for onboarding, implementation, customer operations, AI automation and team lead roles.
+> Aamir Ali is an operations professional in Plano, Texas, open to remote work. He runs client and merchant onboarding and customer operations, leads a team of two onboarding analysts at Covered Care, and builds the AI agents, workflow automations and reporting dashboards that the team runs on.
 
 ## Pages
 
-- [Portfolio home](https://portfolio-minimal.vercel.app/): Summary of Aamir Ali's work, results, role fit, projects, AI agents, experience and contact details.
-- [More about Aamir Ali](https://portfolio-minimal.vercel.app/about): How he uses AI at work, plus each role in depth, industries, skills, systems and what he is like to work with.
-- [Projects](https://portfolio-minimal.vercel.app/projects): AI agents, reporting dashboards and live products he built, with screenshots.
+- [Portfolio home](https://portfolio-minimal.vercel.app/): A short account of who he is, four featured projects, his experience by role, and contact details.
+- [About Aamir Ali](https://portfolio-minimal.vercel.app/about): Where he started, each role in depth, how he works with AI, and his skills and tools.
+- [Projects](https://portfolio-minimal.vercel.app/projects): Four featured projects in full, the rest of what he has built, and his agents and automations, with screenshots.
 
 ## Experience
 
@@ -15,14 +15,15 @@
 - Enrollment Advisor, Hazel Health, Mar 2024 to Sep 2025: Promoted from Enrollment Coordinator. Ranked among top performers in call volume and conversion. Earned a 99% quality audit score. Managed CRM records and follow-up schedules.
 - Admissions Coordinator, Lighthouse Recovery, Apr 2023 to Mar 2024: Ran structured needs assessments across high-volume admissions inquiries, guided clients and families through sensitive decisions, and coordinated with clinical, housing and insurance teams.
 
-## AI agents and tools built
+## AI agents and automations built
 
-- Merchant review agent: Checks reviews, website, phone numbers and addresses for fraud indicators. Review time went from 30-40 minutes down to 10.
+- Operations review agent: Does the first pass of each merchant review at Covered Care: reviews, website, phone numbers and addresses, checked for fraud indicators, with a source on every finding.
 - Operations Q&A agent: Answers team process questions from the SOP library, inside the reporting dashboard.
 - Website grader: Grades any homepage on findability, speed, trust, and local and AI search, quoting the page for every finding. Live at https://brickbybrickops.com/tools
 - Blog content agent: Researches search demand, drafts two options in a trained voice, and publishes the one he approves.
 - AI phone receptionist: Answers calls, takes details, books consults and hands distressed callers to a person. Live at https://askaireceptionist.com
-- Session wrap-up: Commits code, updates handoff notes, and logs progress to Mission Control at the end of every coding session.
+- Document follow-up automation: Follows up automatically on missing onboarding documents at Covered Care.
+- CRM outreach workflows: Email, SMS and call workflows built inside the CRM at HelloHero.
 
 ## Projects
 

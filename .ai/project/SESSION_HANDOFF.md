@@ -1,5 +1,17 @@
 # Session Handoff — Portfolio Minimal
 
+## 2026-12-13 Refined pass (branch `facelift-2026-12-08`, pushed, NOT merged, not live)
+- Why: Aamir rejected the 12-12 pass as "tacky and desperate" (a statistic in the hero, a stat strip, a role picker that pitched). Rule now: NO numbers and no selling on the opening page or in any summary; numbers only inside each role's experience. Refined, tactful voice.
+- Home is five parts: Hero · About (the only summary, plus three "what I do" lines) · Selected work (four featured projects, list on the left, screenshot swaps on the right) · Experience (résumé timeline, numbers live here) · Contact. Removed: How I put AI to work, the role picker, the four-number strip, the Brick by Brick block.
+- `/about` is four parts: Where I started · Experience in depth · How I work with AI · Skills and tools. Removed: In short, Industries, Working with me, Where I fit, the contents list.
+- `/projects` is three parts: Featured work (Ask AI Receptionist, Synapse OS, Brick by Brick Ops, Operations review agent; ids are the slugs) · More projects · Agents and automations (no Claude skills listed).
+- Nav is four plain links, no dropdowns. Footer has two link columns.
+- Motion added: showcase screenshot crossfade and sliding gold marker, magnetic main hero button, outline buttons fill on hover.
+- Plan, review record: `docs/plans/2026-12-13-refined-portfolio.md`. Research (24 real sites): `~/dev/Knowledge/documents/portfolio/2026-12-13 Portfolio Research - What Strong Personal Sites Do.docx`.
+- Checked in Chrome: build; all three pages at 1440, 1180, 1024, 768, 390, 320 (no sideways scroll, one h1, no console errors); no number outside role experience; 104 in-site links all land; showcase by mouse and keyboard; contact form posts to Web3Forms (intercepted).
+- NOT checked: Safari / WebKit; touch on a real tablet; `npm run lint` (no config).
+- Waiting on Aamir: (1) look on phone and Safari, then say go live; (2) sign off the new first-person lines (hero lead, the five About paragraphs, "Because I have done this work from the phones up..."); (3) "9 days to 1" in his message vs 8 days on Resume v9 and the site; (4) whether the agent's 30-40 to 10 figure may appear on its project write-up; (5) a personal closing paragraph for About (research: strong sites end on one); (6) résumé PDF headline; Brick by Brick back-link.
+
 ## 2026-12-12 AI recruiter pass (branch `facelift-2026-12-08`, commit a38f383d, pushed, NOT merged, not live)
 - Why: Aamir is applying to AI roles (AI automation, AI solutions, implementation). The site now says so in the first two screens. Look unchanged (ink / paper / gold).
 - Homepage order now: Hero · The short version · **How I put AI to work (new, `Ai.tsx`)** · Three things I built · What are you hiring for? · Experience · Brick by Brick · Contact.

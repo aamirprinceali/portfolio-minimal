@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react'
-import { animate, motion, useInView, useReducedMotion, useScroll } from 'framer-motion'
+import { useRef } from 'react'
+import { motion, useScroll } from 'framer-motion'
 import {
   ArrowDownToLine,
   ArrowRight,
@@ -13,34 +13,11 @@ import {
   Workflow,
   type LucideIcon,
 } from 'lucide-react'
-import { ledger, roles, skillGroups, links } from '../../data/content'
+import { roles, skillGroups, links } from '../../data/content'
 import { Button, Reveal, SectionHead } from './primitives'
 
 // The small icon beside each skill group title (names come from content.ts)
 export const groupIcons: Record<string, LucideIcon> = { Compass, Users, Database, Sparkles, Code, Workflow, FileText, Phone }
-
-// A result like "92%" or "1 day": the number counts up once when it scrolls
-// into view. The final value is in the page from the start, so it is correct
-// for screen readers, search engines and reduced-motion users.
-function CountUp({ value }: { value: string }) {
-  const el = useRef<HTMLSpanElement>(null)
-  const seen = useInView(el, { once: true, margin: '0px 0px -10% 0px' })
-  const still = useReducedMotion()
-  const [, num, rest] = value.match(/^(\d+)(.*)$/) ?? [null, null, value]
-
-  useEffect(() => {
-    if (!seen || still || !num || !el.current) return
-    const node = el.current
-    const run = animate(0, Number(num), {
-      duration: 1.1,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: v => (node.textContent = Math.round(v) + rest),
-    })
-    return () => run.stop()
-  }, [seen, still, num, rest])
-
-  return <span ref={el}>{value}</span>
-}
 
 // Experience: a dated timeline of roles from the résumé, with the PDF download
 // and core skills in a sidebar. The timeline's line fills in gold as you scroll
@@ -57,28 +34,13 @@ export default function Experience() {
           title="Experience"
           deck={
             <>
-              Client operations across healthcare fintech, health tech, and behavioral health.{' '}
+              Customer operations across healthcare fintech, health tech and behavioral health.{' '}
               <a href="/about#roles" className="ink-link whitespace-nowrap font-sans text-[0.9375rem] font-medium text-gold-ink">
-                Read each role in depth
+                The story behind each role
               </a>
             </>
           }
         />
-
-        {/* Four results from the résumé, in one ruled strip */}
-        <Reveal className="mb-14 md:mb-20">
-          <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-[12px] border border-rule bg-rule md:grid-cols-4">
-            {ledger.map(({ label, value, note }) => (
-              <div key={label} className="flex flex-col bg-paper p-5">
-                <dt className="order-2 mt-2 font-sans text-[0.8125rem] leading-snug text-body">{label}</dt>
-                <dd className="tnum order-1 font-display text-[2.25rem] font-semibold leading-none text-ink">
-                  <CountUp value={value} />
-                </dd>
-                <dd className="order-3 mt-1 font-sans text-[0.75rem] text-gold-ink">{note}</dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
 
         <div className="grid gap-16 lg:grid-cols-12 lg:gap-10">
           {/* Timeline */}
@@ -148,7 +110,7 @@ export default function Experience() {
                 href="/about#skills"
                 className="arrow-link mt-5 inline-flex min-h-11 items-center gap-2 font-sans text-[0.9375rem] font-medium text-gold-ink"
               >
-                <span className="ink-link">Every skill and system, explained</span>
+                <span className="ink-link">Skills and tools, explained</span>
                 <ArrowRight size={16} aria-hidden />
               </a>
             </Reveal>

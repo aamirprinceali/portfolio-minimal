@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion'
 import type { ReactNode } from 'react'
 
 // Shared easing: fast start, long soft landing
@@ -82,9 +82,10 @@ export function Button({ href, children, variant = 'gold', external, download, c
     'btn inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 font-sans text-[0.9375rem] font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform] duration-200 ease-[var(--ease-out-expo)] active:scale-[0.97]'
   const styles = {
     gold: 'bg-gold text-ink hover:bg-[#d8b85c]',
-    'outline-dark': 'border border-cream/30 text-cream hover:border-gold hover:text-gold',
+    // The two outline buttons fill with colour from the left on hover (index.css)
+    'outline-dark': 'btn-fill btn-fill-gold border border-cream/30 text-cream',
     ink: 'bg-ink text-cream hover:bg-ink-2',
-    outline: 'border border-ink/25 text-ink hover:border-ink',
+    outline: 'btn-fill btn-fill-ink border border-ink/25 text-ink',
   }[variant]
   return (
     <a
@@ -95,6 +96,33 @@ export function Button({ href, children, variant = 'gold', external, download, c
     >
       {children}
     </a>
+  )
+}
+
+// ── Magnetic wrapper ─────────────────────────────────────────────────────────
+// Whatever is inside leans a few pixels toward the mouse and springs back when
+// the mouse leaves. Mouse only; touch and reduced-motion users get no movement.
+export function Magnetic({ children }: { children: ReactNode }) {
+  const x = useSpring(useMotionValue(0), { stiffness: 180, damping: 16 })
+  const y = useSpring(useMotionValue(0), { stiffness: 180, damping: 16 })
+  const still = useReducedMotion()
+  return (
+    <motion.span
+      className="flex"
+      style={{ x, y }}
+      onPointerMove={e => {
+        if (still || e.pointerType !== 'mouse') return
+        const box = e.currentTarget.getBoundingClientRect()
+        x.set((e.clientX - box.left - box.width / 2) * 0.2)
+        y.set((e.clientY - box.top - box.height / 2) * 0.3)
+      }}
+      onPointerLeave={() => {
+        x.set(0)
+        y.set(0)
+      }}
+    >
+      {children}
+    </motion.span>
   )
 }
 

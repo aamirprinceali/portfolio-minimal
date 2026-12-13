@@ -4,30 +4,23 @@ import { Route, Routes } from 'react-router-dom'
 import Nav from './components/site/Nav'
 import Hero from './components/site/Hero'
 import About from './components/site/About'
-import Ai from './components/site/Ai'
-import Fit from './components/site/Fit'
-import ProjectsTeaser from './components/site/ProjectsTeaser'
+import SelectedWork from './components/site/SelectedWork'
 import Experience from './components/site/Experience'
-import Practice from './components/site/Practice'
 import Contact from './components/site/Contact'
 import Footer from './components/site/Footer'
 import AboutPage from './pages/AboutPage'
 import ProjectsPage from './pages/ProjectsPage'
 
-// Homepage order: intro, the short pitch, how I use AI, the top three
-// projects, the role picker, experience, my consulting practice, then contact.
-// The AI work and the builds come first because that is what an AI-role
-// recruiter is looking for. The detail lives on /about and /projects.
+// Homepage order: intro, a short About, four featured projects, the résumé
+// timeline, then contact. Each part is a preview: the depth lives on /about
+// and /projects.
 function Home() {
   return (
     <>
       <Hero />
       <About />
-      <Ai />
-      <ProjectsTeaser />
-      <Fit />
+      <SelectedWork />
       <Experience />
-      <Practice />
       <Contact />
     </>
   )

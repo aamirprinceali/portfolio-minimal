@@ -2,7 +2,7 @@ import { motion, useMotionValue, useSpring } from 'framer-motion'
 import { ArrowDownToLine, ArrowRight } from 'lucide-react'
 import { hero, links } from '../../data/content'
 import { icons } from './icons'
-import { Button, easeOut } from './primitives'
+import { Button, Magnetic, easeOut } from './primitives'
 
 // Each line of the intro rises into place, one after the other
 const rise = {
@@ -12,6 +12,7 @@ const rise = {
 
 // The opening screen: name, title, one sentence on what Aamir does, current
 // roles, two actions (see the work / get the résumé), and a portrait.
+// No statistics on this screen.
 // This is the one staged moment on the page: the name slides up from behind
 // a line, the text follows in order, and the portrait is uncovered once.
 export default function Hero() {
@@ -100,10 +101,13 @@ export default function Hero() {
           </motion.ul>
 
           <motion.div variants={rise} className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-            <Button href="#projects">
-              See what I have built
-              <ArrowRight size={17} aria-hidden />
-            </Button>
+            {/* The main button leans a little toward the mouse */}
+            <Magnetic>
+              <Button href="#projects" className="flex-1">
+                View selected work
+                <ArrowRight size={17} aria-hidden />
+              </Button>
+            </Magnetic>
             <Button href={links.resume} variant="outline-dark" download>
               <ArrowDownToLine size={17} aria-hidden />
               Download résumé

@@ -1,21 +1,8 @@
 import { useEffect } from 'react'
 import { ArrowDownToLine, ArrowLeft, ArrowRight, CalendarDays, Mail } from 'lucide-react'
 import { certifications, education, hero, links, skillGroups } from '../data/content'
-import {
-  aboutContents,
-  aboutIntro,
-  aiWork,
-  closing,
-  industries,
-  industriesNote,
-  roleStories,
-  skillStories,
-  summary,
-  systemUse,
-  working,
-} from '../data/about'
+import { aboutIntro, aiWork, industriesNote, roleStories, skillStories, story, systemUse } from '../data/about'
 import { groupIcons } from '../components/site/Experience'
-import { icons } from '../components/site/icons'
 import { Button, Chip, Reveal, SectionHead } from '../components/site/primitives'
 
 // Shared page width and side padding, same as every homepage section
@@ -24,10 +11,10 @@ const wrap = 'mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10'
 // Small italic heading with a rule under it (same style as the homepage sidebars)
 const ruledHead = 'border-b border-ink pb-2 font-display text-xl font-semibold italic text-ink'
 
-// "More about me": the long version of the résumé. A dark opening with a
-// contents list, then seven sections: summary, AI work, each role in depth,
-// industries, every skill explained, every system, and what I am like to
-// work with. Ends with the résumé and contact buttons.
+// About: the one in-depth page. A dark opening, then four parts: where I
+// started, each role in depth (the only place on this page with numbers), how
+// I work with AI, and skills and tools. Ends with the résumé and contact
+// buttons. The short summary lives on the homepage only.
 export default function AboutPage() {
   // This page has its own browser-tab title and search description
   useEffect(() => {
@@ -41,7 +28,7 @@ export default function AboutPage() {
 
   return (
     <>
-      {/* ── Opening: title, one-paragraph promise, contents ── */}
+      {/* ── Opening: title and one line on what is here ── */}
       <header className="bg-ink text-cream">
         <div className={`${wrap} pb-16 pt-28 md:pb-20 md:pt-36`}>
           <a
@@ -49,7 +36,7 @@ export default function AboutPage() {
             className="inline-flex min-h-11 items-center gap-2 font-sans text-[0.8125rem] tracking-[0.04em] text-cream-dim hover:text-cream"
           >
             <ArrowLeft size={15} aria-hidden />
-            <span className="ink-link">Back to the portfolio</span>
+            <span className="ink-link">Back to the homepage</span>
           </a>
           <h1 className="mt-4 font-display text-[clamp(3rem,8vw,5.5rem)] font-semibold leading-[0.95] tracking-[-0.02em] text-gold">
             {aboutIntro.title}
@@ -58,29 +45,16 @@ export default function AboutPage() {
           <p className="mt-7 max-w-[52ch] font-body text-[clamp(1.125rem,1.9vw,1.375rem)] leading-[1.55] text-cream">
             {aboutIntro.standfirst}
           </p>
-
-          <nav aria-label="On this page" className="mt-12 border-t border-cream/15 pt-6">
-            <ol className="grid gap-x-8 gap-y-1 font-sans text-[0.9375rem] sm:grid-cols-2 lg:grid-cols-4">
-              {aboutContents.map((c, i) => (
-                <li key={c.id}>
-                  <a href={`#${c.id}`} className="inline-flex min-h-11 items-center gap-3 text-cream-dim hover:text-cream">
-                    <span className="tnum w-5 shrink-0 text-[0.75rem] text-gold">{String(i + 1).padStart(2, '0')}</span>
-                    <span className="ink-link">{c.label}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
         </div>
       </header>
 
-      {/* ── 1. In short ── */}
-      <section id="summary" aria-labelledby="summary-title" className="bg-paper py-20 md:py-28">
+      {/* ── 1. Where I started ── */}
+      <section id="story" aria-labelledby="story-title" className="bg-paper py-20 md:py-28">
         <div className={wrap}>
-          <SectionHead id="summary" title="In short" />
+          <SectionHead id="story" title="Where I started" />
           <div className="grid gap-12 md:grid-cols-12 md:gap-10">
             <Reveal className="md:col-span-7">
-              {summary.map((para, i) => (
+              {story.map((para, i) => (
                 <p
                   key={i}
                   className={`mb-5 max-w-[62ch] font-body text-[1.0625rem] leading-[1.8] text-body md:text-[1.125rem] ${
@@ -92,7 +66,7 @@ export default function AboutPage() {
               ))}
             </Reveal>
 
-            {/* At a glance: current roles, education, certifications */}
+            {/* Beside the story: current roles, education, certificates */}
             <aside className="space-y-10 md:col-span-5 lg:col-span-4 lg:col-start-9" aria-label="At a glance">
               <Reveal>
                 <h3 className={ruledHead}>Now</h3>
@@ -120,18 +94,76 @@ export default function AboutPage() {
                   ))}
                 </ul>
               </Reveal>
+              <Reveal>
+                <h3 className={ruledHead}>Certificates</h3>
+                <ul className="mt-1">
+                  {certifications.map(c => (
+                    <li key={c} className="border-b border-rule py-3 font-sans text-[0.9375rem] text-ink">
+                      {c}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
             </aside>
           </div>
         </div>
       </section>
 
-      {/* ── 2. AI work, moved up so the page leads with it (dark, like the Agents section on the homepage) ── */}
+      {/* ── 2. Each role in depth: company and dates on the left, the story on the right ── */}
+      <section id="roles" aria-labelledby="roles-title" className="border-t border-rule bg-surface py-20 md:py-28">
+        <div className={wrap}>
+          <SectionHead
+            id="roles"
+            title="Experience in depth"
+            deck="What I owned in each role, and what changed while I was there."
+          />
+          <div>
+            {roleStories.map((r, i) => (
+              <Reveal
+                as="article"
+                key={r.company}
+                className={`grid gap-6 py-12 md:grid-cols-12 md:gap-10 ${i === 0 ? 'pt-0' : 'border-t border-rule'}`}
+              >
+                <div className="md:col-span-4">
+                  <p className="tnum font-sans text-[0.8125rem] font-medium text-muted">{r.dates}</p>
+                  <h3 className="mt-2 font-display text-[clamp(2rem,3.4vw,2.75rem)] font-semibold leading-[1] tracking-[-0.01em] text-ink">
+                    {r.company}
+                  </h3>
+                  <p className="mt-2 font-sans text-[0.9375rem] font-medium text-gold-ink">{r.title}</p>
+                  {r.note && <p className="mt-1 font-sans text-[0.8125rem] text-muted">{r.note}</p>}
+                  <p className="label mt-5 text-muted">{r.industry}</p>
+                </div>
+                <div className="md:col-span-8">
+                  {r.paragraphs.map(p => (
+                    <p key={p} className="mb-4 max-w-[64ch] font-body text-[1.0313rem] leading-[1.8] text-body">
+                      {p}
+                    </p>
+                  ))}
+                  {/* What the job left me with */}
+                  <p className="mt-7 max-w-[64ch] border-l-2 border-gold pl-5 font-display text-[1.375rem] font-medium italic leading-snug text-ink">
+                    <span className="label mb-1.5 block not-italic text-gold-ink">What I took from it</span>
+                    {r.carried}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+          {/* One line on what stayed the same from job to job */}
+          <Reveal>
+            <p className="mt-6 max-w-[46ch] border-t border-rule pt-10 font-display text-[clamp(1.5rem,2.6vw,2rem)] font-medium italic leading-[1.3] text-ink">
+              {industriesNote}
+            </p>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* ── 3. How I work with AI (dark) ── */}
       <section id="ai" aria-labelledby="ai-title" className="bg-ink py-20 text-cream md:py-28">
         <div className={wrap}>
           <SectionHead
             id="ai"
             dark
-            title="How I use AI"
+            title="How I work with AI"
             deck="Tools I have built and shipped, and the rules I build them by."
           />
           <div className="grid gap-14 md:grid-cols-12 md:gap-10">
@@ -176,98 +208,18 @@ export default function AboutPage() {
                   ))}
                 </ul>
               </Reveal>
-              <Reveal>
-                <h3 className="font-display text-xl font-semibold italic text-cream">Certifications</h3>
-                <ul className="mt-2">
-                  {certifications.map(c => (
-                    <li key={c} className="border-b border-cream/15 py-2.5 font-sans text-[0.9375rem] text-cream-dim">
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
             </aside>
           </div>
         </div>
       </section>
 
-      {/* ── 3. Each role in depth: company and dates on the left, the story on the right ── */}
-      <section id="roles" aria-labelledby="roles-title" className="bg-paper py-20 md:py-28">
-        <div className={wrap}>
-          <SectionHead
-            id="roles"
-            title="Experience in depth"
-            deck="What I owned in each role, and what changed while I was there."
-          />
-          <div>
-            {roleStories.map((r, i) => (
-              <Reveal
-                as="article"
-                key={r.company}
-                className={`grid gap-6 py-12 md:grid-cols-12 md:gap-10 ${i === 0 ? 'pt-0' : 'border-t border-rule'}`}
-              >
-                <div className="md:col-span-4">
-                  <p className="tnum font-sans text-[0.8125rem] font-medium text-muted">{r.dates}</p>
-                  <h3 className="mt-2 font-display text-[clamp(2rem,3.4vw,2.75rem)] font-semibold leading-[1] tracking-[-0.01em] text-ink">
-                    {r.company}
-                  </h3>
-                  <p className="mt-2 font-sans text-[0.9375rem] font-medium text-gold-ink">{r.title}</p>
-                  {r.note && <p className="mt-1 font-sans text-[0.8125rem] text-muted">{r.note}</p>}
-                  <p className="label mt-5 text-muted">{r.industry}</p>
-                </div>
-                <div className="md:col-span-8">
-                  {r.paragraphs.map(p => (
-                    <p key={p} className="mb-4 max-w-[64ch] font-body text-[1.0313rem] leading-[1.8] text-body">
-                      {p}
-                    </p>
-                  ))}
-                  {/* What the job left me with */}
-                  <p className="mt-7 max-w-[64ch] border-l-2 border-gold pl-5 font-display text-[1.375rem] font-medium italic leading-snug text-ink">
-                    <span className="label mb-1.5 block not-italic text-gold-ink">What I took from it</span>
-                    {r.carried}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── 4. Industries: four ruled columns ── */}
-      <section id="industries" aria-labelledby="industries-title" className="border-t border-rule bg-paper py-20 md:py-28">
-        <div className={wrap}>
-          <SectionHead id="industries" title="Across industries" />
-          <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
-            {industries.map(ind => {
-              // One icon per industry, same size and colour as the Systems section icons
-              const Icon = icons[ind.icon]
-              return (
-                <Reveal key={ind.name} className="border-t border-ink pt-4">
-                  <h3 className="flex items-center gap-2.5 font-display text-[1.625rem] font-semibold leading-tight text-ink">
-                    <Icon size={17} aria-hidden className="shrink-0 text-gold-ink" />
-                    {ind.name}
-                  </h3>
-                  <p className="mt-1 font-sans text-[0.8125rem] font-medium text-gold-ink">{ind.where}</p>
-                  <p className="mt-3 font-body text-[0.9688rem] leading-[1.7] text-body">{ind.body}</p>
-                </Reveal>
-              )
-            })}
-          </div>
-          <Reveal>
-            <p className="mt-14 max-w-[46ch] font-display text-[clamp(1.5rem,2.6vw,2rem)] font-medium italic leading-[1.3] text-ink">
-              {industriesNote}
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
-      {/* ── 5. Skills: all 17 from the résumé, grouped and explained ── */}
-      <section id="skills" aria-labelledby="skills-title" className="border-t border-rule bg-surface py-20 md:py-28">
+      {/* ── 4. Skills and tools: the résumé skills explained, then every tool and what it is for ── */}
+      <section id="skills" aria-labelledby="skills-title" className="bg-paper py-20 md:py-28">
         <div className={wrap}>
           <SectionHead
             id="skills"
-            title="Skills, explained"
-            deck="All 17 skills on my résumé, grouped, with where each one comes from."
+            title="Skills and tools"
+            deck="The skills on my résumé, grouped, with where each one comes from. The tools follow."
           />
           <div>
             {skillStories.map((s, i) => (
@@ -292,18 +244,12 @@ export default function AboutPage() {
               </Reveal>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ── 6. Systems: every tool on the résumé and what it is for ── */}
-      <section id="systems" aria-labelledby="systems-title" className="bg-paper py-20 md:py-28">
-        <div className={wrap}>
-          <SectionHead id="systems" title="Systems I use" deck="Every tool on my résumé, and what I use it for." />
+          <h3 className={`${ruledHead} mt-16 md:mt-20`}>Tools I use</h3>
           <div className="grid gap-x-10 md:grid-cols-2">
             {toolGroups.map(g => {
               const Icon = groupIcons[g.icon]
               return (
-                <Reveal key={g.label} className="border-t border-rule py-7">
+                <Reveal key={g.label} className="border-b border-rule py-7">
                   <h3 className="flex items-center gap-2.5 font-display text-[1.5rem] font-semibold leading-tight text-ink">
                     <Icon size={17} aria-hidden className="shrink-0 text-gold-ink" />
                     {g.label}
@@ -323,44 +269,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── 7. Leading, and working with me ── */}
-      <section id="leading" aria-labelledby="leading-title" className="border-t border-rule bg-paper py-20 md:py-28">
-        <div className={wrap}>
-          <SectionHead
-            id="leading"
-            title="Working with me"
-            deck="What to expect, whether you are on my team or I am on yours."
-          />
-          <div className="grid gap-14 md:grid-cols-2 md:gap-10">
-            {working.map(col => (
-              <Reveal key={col.head}>
-                <h3 className={ruledHead}>{col.head}</h3>
-                <ul>
-                  {col.points.map(p => (
-                    <li key={p.lead} className="border-b border-rule py-5">
-                      <p className="font-display text-[1.5rem] font-semibold leading-tight text-ink">{p.lead}</p>
-                      <p className="mt-1.5 max-w-[48ch] font-body text-[0.9688rem] leading-[1.7] text-body">{p.body}</p>
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Closing: where I fit, then the three ways to follow up ── */}
-      <section aria-labelledby="fit-title" className="bg-ink py-20 text-cream md:py-28">
+      {/* ── Closing: three ways to follow up ── */}
+      <section aria-labelledby="next-title" className="bg-ink py-20 text-cream md:py-24">
         <div className={wrap}>
           <Reveal>
             <h2
-              id="fit-title"
+              id="next-title"
               className="font-display text-[clamp(2.25rem,4.5vw,3.5rem)] font-semibold leading-[1] tracking-[-0.015em] text-gold"
             >
-              {closing.title}
+              Get in touch
             </h2>
             <p className="mt-6 max-w-[56ch] font-body text-[clamp(1.0625rem,1.7vw,1.25rem)] leading-[1.65] text-cream">
-              {closing.body}
+              The résumé has all of this on one page. I am glad to talk through any of it.
             </p>
             <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button href={links.resume} download>

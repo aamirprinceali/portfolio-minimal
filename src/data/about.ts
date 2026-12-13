@@ -1,35 +1,28 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // Copy for the "More about me" page (/about).
 // Every fact here comes from Resume v9 or from text already on the homepage.
-// Rules: nothing invented, no new numbers, no em dashes, first person.
+// Rules: nothing invented, no em dashes, first person. Numbers appear only
+// inside the role stories (roleStories), never in a summary.
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const aboutIntro = {
-  title: 'More about me',
+  title: 'About',
   standfirst:
-    'The résumé is the short version. This is the longer one: what each job involved, how I use AI at work, the skills and systems behind it, and what I am like to manage and to work beside.',
+    'The longer account: where I started, what each role involved, how I work with AI, and the skills and tools behind it.',
   // Used for the browser tab and search results
-  metaTitle: 'More about Aamir Ali | AI work, experience and skills',
+  metaTitle: 'About Aamir Ali | Experience, AI work and skills',
   metaDescription:
-    'How Aamir Ali uses AI at work, and his experience in detail: merchant onboarding at Covered Care, team leadership at HelloHero, enrollment at Hazel Health, admissions at Lighthouse Recovery, plus skills and systems.',
+    'Aamir Ali in depth: merchant onboarding at Covered Care, team leadership at HelloHero, enrollment at Hazel Health, admissions at Lighthouse Recovery, how he works with AI, and his skills and tools.',
 }
 
-// The contents list at the top of the page, in reading order
-export const aboutContents = [
-  { id: 'summary', label: 'In short' },
-  { id: 'ai', label: 'AI work' },
-  { id: 'roles', label: 'Experience in depth' },
-  { id: 'industries', label: 'Industries' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'systems', label: 'Systems' },
-  { id: 'leading', label: 'Working with me' },
-]
-
-// ── In short ─────────────────────────────────────────────────────────────────
-export const summary = [
-  'I run the part of a company where a new customer becomes an active one. That is onboarding: applications, documents, compliance checks, follow-up, and a clean handoff to the teams who take it from there. I have done this work on the phones, as the manager of the team, and as the person who builds the dashboards and tools the team uses.',
-  'My career has moved in one direction. I started by taking admissions calls from people looking for treatment. I was promoted at Hazel Health, built and led a team at HelloHero, and now own merchant onboarding at Covered Care, where I lead two analysts.',
-  'I also build. When a process is slow I map it, fix the steps, write the procedure down, and then make the report or the tool that keeps it fixed.',
+// ── Where I started ──────────────────────────────────────────────────────────
+// The story behind the homepage summary. No statistics here: those sit inside
+// each role below.
+export const story = [
+  'My first job in this field was answering the phone at a recovery center. The people calling were families having one of the hardest days of their lives, and a missed follow-up had real consequences for them.',
+  'I have carried that into every job since. Behind every application, ticket and follow-up there is a person waiting on an answer, and I work like it.',
+  'My career has moved in one direction. I started by taking admissions calls from people looking for treatment. I was promoted at Hazel Health, built and led a team at HelloHero, and now own merchant onboarding at Covered Care, where I lead the onboarding analysts.',
+  'I also build the tools my teams work in. That has grown into reporting systems, AI agents and live products of my own, all of which are on the projects page.',
 ]
 
 // ── Experience in depth ──────────────────────────────────────────────────────
@@ -103,9 +96,9 @@ export const roleStories: RoleStory[] = [
 export const aiWork = {
   paragraphs: [
     'I use AI to get real operational work done faster, with a person checking the result. I have built tools with it at my job and on my own time.',
-    'At Covered Care I built the agent that does the first pass of a merchant’s operational review. It checks reviews, website functionality, phone numbers and addresses for fraud indicators, then drafts the write-up. Every finding carries its evidence and source link, anything it cannot verify is flagged, and the analyst makes the final call. Review time went from 30-40 minutes to 10.',
+    'At Covered Care I built the agent that does the first pass of a merchant’s operational review. It checks reviews, website functionality, phone numbers and addresses for fraud indicators, then drafts the write-up. Every finding carries its evidence and source link, anything it cannot verify is flagged, and the analyst makes the final call.',
     'At HelloHero I used AI tools to help design CRM outreach workflows, and reviewed the outputs before they were used.',
-    'Outside work I have built an AI phone receptionist for small businesses, a website grader, a blog content agent, and a hub that tracks my projects and the AI agents working on them. They are on the projects page with screenshots.',
+    'Outside work I have built an AI phone receptionist for small businesses, the voice engine behind it, a website grader and a blog content agent. They are on the projects page with screenshots.',
   ],
   // How the tools above are built to behave, as three short rules
   rules: [
@@ -115,45 +108,18 @@ export const aiWork = {
   ],
 }
 
-// ── Industries ───────────────────────────────────────────────────────────────
-export const industries = [
-  {
-    name: 'Healthcare fintech',
-    icon: 'Landmark',
-    where: 'Covered Care',
-    body: 'Merchant and aggregator onboarding, ACH forms and contracts, compliance requirements, and fraud review before approval.',
-  },
-  {
-    name: 'Health tech',
-    icon: 'HeartPulse',
-    where: 'HelloHero · Hazel Health',
-    body: 'High-volume enrollment from referral to service, care coordination, program partners, and quality audits.',
-  },
-  {
-    name: 'Behavioral health',
-    icon: 'HandHeart',
-    where: 'Lighthouse Recovery · sober living',
-    body: 'Admissions, needs assessments, and guiding families through sensitive decisions alongside clinical, housing and insurance teams.',
-  },
-  {
-    name: 'Small business',
-    icon: 'Store',
-    where: 'Brick by Brick Ops',
-    body: 'My consulting practice. I set up lead follow-up, scheduling, reporting and AI tools for small businesses.',
-  },
-]
-
+// ── The line that closes the experience section ─────────────────────────────
 export const industriesNote =
   'The setting changed each time and the work underneath stayed the same. Someone applies or asks for help, and a team has to get them from interested to active without dropping anything along the way.'
 
 // ── Skills, explained ────────────────────────────────────────────────────────
-// All 17 core skills from the résumé, in five groups. `skills` uses the exact
+// The core skills from the résumé, in five groups. `skills` uses the exact
 // résumé names so a check can compare them against content.ts.
 export const skillStories = [
   {
     head: 'Customers and clients',
     kind: 'People skill',
-    body: 'I have spent my whole career on the customer’s side of the process, first with families in admissions and now with merchants and aggregator partners. I explain multi-step requirements clearly, I follow up on time, and I stay steady when a conversation is difficult. The 99% quality audit score at Hazel Health measured exactly that.',
+    body: 'I have spent my whole career on the customer’s side of the process, first with families in admissions and now with merchants and aggregator partners. I explain multi-step requirements clearly, I follow up on time, and I stay steady when a conversation is difficult. The quality audits at Hazel Health measured exactly that.',
     skills: [
       'Customer Service & Experience',
       'Client Onboarding & Lifecycle Management',
@@ -176,7 +142,7 @@ export const skillStories = [
   {
     head: 'Process and quality',
     kind: 'Technical skill',
-    body: 'I write the process down. SOPs, training resources, service levels and escalation protocols are how a team stays consistent when volume grows or someone new joins. Reworking the onboarding workflow at Covered Care took turnaround from 8 days to 1, inside the compliance requirements the business has to meet.',
+    body: 'I write the process down. SOPs, training resources, service levels and escalation protocols are how a team stays consistent when volume grows or someone new joins. At Covered Care I reworked the onboarding workflow to shorten turnaround, inside the compliance requirements the business has to meet.',
     skills: ['Operations Process Design & SOPs', 'Workflow & Systems Optimization', 'Quality Assurance & Compliance'],
   },
   {
@@ -188,7 +154,7 @@ export const skillStories = [
   {
     head: 'AI and automation',
     kind: 'Technical skill',
-    body: 'I automate what repeats and build tools for what is slow. Automated follow-ups lifted stalled applications reaching activation from 16% to 62%. The review agent I built cut a 30-40 minute task to 10. I build these with AI coding tools and check what they produce.',
+    body: 'I automate what repeats and build tools for what is slow. Automated follow-ups keep stalled applications moving toward activation, and the review agent I built does the first pass of each operational review. I build these with AI coding tools and check what they produce.',
     skills: ['AI Tools & Workflow Automation', 'AI-Assisted Tool Development'],
   },
 ]
@@ -204,52 +170,4 @@ export const systemUse: Record<string, string> = {
   'Operations & Collaboration': 'Task tracking, process mapping, documentation, scheduling and daily team communication.',
   'Productivity & Documents': 'Reporting, presentations, shared files and document handling.',
   'Phone, EHR & Design': 'Call and text platforms for high-volume outreach, an EHR, and tools for decks and visuals.',
-}
-
-// ── Leading and working with me ──────────────────────────────────────────────
-export const working = [
-  {
-    head: 'If you report to me',
-    points: [
-      {
-        lead: 'You will know what is expected.',
-        body: 'I write the procedure, the KPIs and the escalation path first, then hold people to them.',
-      },
-      {
-        lead: 'You will be trained and reviewed.',
-        body: 'At Covered Care I run training and quality reviews for two analysts and balance the workload between them.',
-      },
-      {
-        lead: 'I have done the job I am asking you to do.',
-        body: 'I started on the phones, ranked among the top performers, and was promoted from there.',
-      },
-    ],
-  },
-  {
-    head: 'If I report to you',
-    points: [
-      {
-        lead: 'I own the outcome.',
-        body: 'Give me a number like turnaround or conversion and I will find what is slowing it down and fix the process.',
-      },
-      {
-        lead: 'You get numbers you can check.',
-        body: 'The reporting I build traces each figure back to its source.',
-      },
-      {
-        lead: 'I work across departments every day.',
-        body: 'My current role depends on Finance, Compliance, Sales, Product and Development, and on outside partners.',
-      },
-      {
-        lead: 'I am steady in hard conversations.',
-        body: 'I learned that guiding clients and families through admissions decisions.',
-      },
-    ],
-  },
-]
-
-// ── Closing ──────────────────────────────────────────────────────────────────
-export const closing = {
-  title: 'Where I fit',
-  body: 'I fit best where a company needs someone to get customers up and running and keep them looked after. That can be onboarding, implementation, customer operations, AI automation, or leading the team that does that work. I am comfortable in front of clients and just as comfortable behind the scenes fixing the process, and I like a hard problem. I have managed people and I am ready to do it again. I am based in Plano, Texas and open to remote.',
 }

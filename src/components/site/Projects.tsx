@@ -69,16 +69,16 @@ function Plate({ b }: { b: Build }) {
   )
 }
 
-// Projects: six things I built and run, each with a screenshot, laid out two
-// to a row. Below them, a compact index of earlier projects.
+// More projects: everything beyond the four featured ones, each with a
+// screenshot, two to a row. Below them, a compact index of earlier projects.
 export default function Projects() {
   return (
-    <section id="projects" aria-labelledby="projects-title" className="bg-paper py-20 md:py-28">
+    <section id="more" aria-labelledby="more-title" className="bg-paper py-20 md:py-28">
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-10">
         <SectionHead
-          id="projects"
-          title="Projects I built and run"
-          deck="Two live businesses, the voice engine behind one of them, a national directory, a local rental company, and the hub I run it all from."
+          id="more"
+          title="More projects"
+          deck="The reporting system my team works from, an app for sober living homes, a national directory, a local rental company, and the hub I run it all from."
         />
 
         <div className="grid gap-x-10 gap-y-16 md:grid-cols-2 md:gap-y-20">
