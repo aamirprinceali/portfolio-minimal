@@ -28,7 +28,7 @@ export const hero = {
   lead: 'I run merchant onboarding and customer operations, and I build the software that work depends on, from reporting systems to AI agents. I have done that work from the admissions phones to leading a team, across healthcare fintech, health tech and behavioral health.',
   // `icon` names the small icon beside each line (drawings live in components/site/icons.ts)
   roles: [
-    { icon: 'Briefcase', text: 'Onboarding & Operations Analyst, Covered Care' },
+    { icon: 'Briefcase', text: 'Onboarding Operations Supervisor, Covered Care' },
     { icon: 'Blocks', text: 'Founder, Brick by Brick Ops' },
   ],
   location: 'Plano, TX · Open to remote',
@@ -73,7 +73,7 @@ export const whatIDo = [
 
 // Quick facts beside the summary (no numbers)
 export const glance = [
-  { k: 'Now', icon: 'Briefcase', v: 'Onboarding & Operations Analyst at Covered Care. Founder of Brick by Brick Ops.' },
+  { k: 'Now', icon: 'Briefcase', v: 'Onboarding Operations Supervisor at Covered Care. Founder of Brick by Brick Ops.' },
   { k: 'Background', icon: 'Award', v: 'B.S. in Neuroscience, University of Texas at Dallas.' },
   { k: 'Builds with', icon: 'Wrench', v: 'Claude Code, ChatGPT, Gemini, n8n, Twilio and Supabase.' },
   { k: 'Based', icon: 'MapPin', v: 'Plano, Texas. Open to remote.' },
@@ -393,7 +393,7 @@ export interface Role {
 
 export const roles: Role[] = [
   {
-    title: 'Onboarding & Operations Analyst',
+    title: 'Onboarding Operations Supervisor',
     company: 'Covered Care',
     dates: 'May 2026 to present',
     bullets: [

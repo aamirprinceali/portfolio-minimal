@@ -40,7 +40,7 @@ export interface RoleStory {
 export const roleStories: RoleStory[] = [
   {
     company: 'Covered Care',
-    title: 'Onboarding & Operations Analyst',
+    title: 'Onboarding Operations Supervisor',
     dates: 'May 2026 to present',
     industry: 'Healthcare fintech',
     paragraphs: [
